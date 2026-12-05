@@ -1,0 +1,126 @@
+{
+  "note": "Dated events for Module 1. Each event is placed on the timeline by computation from its date. The field genesis_day is a reading of Genesis 1 (which day mentions the same kind of thing). It is not a measurement and can be edited. Dates must come from the cited source.",
+  "events": [
+    {
+      "id": "cmb",
+      "name": "Recombination: the cosmic microwave background is released",
+      "short_name": "First light (CMB)",
+      "years_after_big_bang": 380000,
+      "uncertainty": "Rounded value. The redshift of last scattering is measured to better than 0.1 per cent.",
+      "uncertain": false,
+      "category": "cosmic",
+      "genesis_day": 1,
+      "genesis_theme": "Light",
+      "source": {
+        "citation": "Planck Collaboration (2020). Planck 2018 results. VI. Cosmological parameters. Astronomy and Astrophysics 641, A6.",
+        "url": "https://doi.org/10.1051/0004-6361/201833910"
+      }
+    },
+    {
+      "id": "first_stars",
+      "name": "First stars",
+      "short_name": "First stars",
+      "years_after_big_bang": 150000000,
+      "range_years_after_big_bang": [100000000, 200000000],
+      "uncertainty": "Uncertain. Estimates run from roughly 100 to 200 million years after the Big Bang. The midpoint, 150 million years, is used to place the marker.",
+      "uncertain": true,
+      "category": "stellar",
+      "genesis_day": 4,
+      "genesis_theme": "Sun, moon and stars",
+      "source": {
+        "citation": "Bromm, V. and Larson, R. B. (2004). The first stars. Annual Review of Astronomy and Astrophysics 42, 79-118.",
+        "url": "https://doi.org/10.1146/annurev.astro.42.053102.134034"
+      }
+    },
+    {
+      "id": "sun",
+      "name": "Formation of the Sun and the solar system",
+      "short_name": "Sun forms",
+      "years_ago": 4570000000,
+      "uncertainty": "The oldest solids in meteorites are dated to about 4,568 million years, to within about one million years.",
+      "uncertain": false,
+      "category": "stellar",
+      "genesis_day": 4,
+      "genesis_theme": "Sun, moon and stars",
+      "source": {
+        "citation": "Bouvier, A. and Wadhwa, M. (2010). The age of the Solar System redefined by the oldest Pb-Pb age of a meteoritic inclusion. Nature Geoscience 3, 637-641.",
+        "url": "https://doi.org/10.1038/ngeo941"
+      }
+    },
+    {
+      "id": "earth",
+      "name": "Formation of the Earth",
+      "short_name": "Earth forms",
+      "years_ago": 4540000000,
+      "uncertainty": "About 4.54 billion years, plus or minus about 0.05 billion.",
+      "uncertain": false,
+      "category": "planetary",
+      "genesis_day": 3,
+      "genesis_theme": "Dry land",
+      "source": {
+        "citation": "Dalrymple, G. B. (2001). The age of the Earth in the twentieth century: a problem (mostly) solved. Geological Society of London Special Publications 190, 205-221.",
+        "url": "https://doi.org/10.1144/GSL.SP.2001.190.01.14"
+      }
+    },
+    {
+      "id": "life",
+      "name": "Earliest widely accepted evidence of life (stromatolites)",
+      "short_name": "Earliest life",
+      "years_ago": 3480000000,
+      "uncertainty": "About 3.48 billion years (Dresser Formation, Western Australia). Older claims exist and are debated.",
+      "uncertain": false,
+      "category": "life",
+      "genesis_day": 3,
+      "genesis_theme": "Plants, the first living things in the text",
+      "source": {
+        "citation": "Van Kranendonk, M. J., Philippot, P., Lepot, K., Bodorkos, S. and Pirajno, F. (2008). Geological setting of Earth's oldest fossils in the ca. 3.5 Ga Dresser Formation, Pilbara Craton, Western Australia. Precambrian Research 167, 93-124.",
+        "url": "https://doi.org/10.1016/j.precamres.2008.07.003"
+      }
+    },
+    {
+      "id": "cambrian",
+      "name": "Start of the Cambrian",
+      "short_name": "Cambrian begins",
+      "years_ago": 538800000,
+      "uncertainty": "538.8 million years, plus or minus 0.2 million.",
+      "uncertain": false,
+      "category": "life",
+      "genesis_day": 5,
+      "genesis_theme": "Sea creatures",
+      "source": {
+        "citation": "International Commission on Stratigraphy. International Chronostratigraphic Chart. See Cohen, K. M., Finney, S. C., Gibbard, P. L. and Fan, J.-X. (2013, updated). Episodes 36, 199-204.",
+        "url": "https://stratigraphy.org/chart"
+      }
+    },
+    {
+      "id": "kpg",
+      "name": "End-Cretaceous extinction",
+      "short_name": "End of the dinosaurs",
+      "years_ago": 66000000,
+      "uncertainty": "About 66.0 million years, dated to within about 0.1 million.",
+      "uncertain": false,
+      "category": "life",
+      "genesis_day": null,
+      "genesis_theme": "No counterpart in Genesis 1",
+      "source": {
+        "citation": "Renne, P. R. et al. (2013). Time scales of critical events around the Cretaceous-Paleogene boundary. Science 339, 684-687.",
+        "url": "https://doi.org/10.1126/science.1230492"
+      }
+    },
+    {
+      "id": "homo_sapiens",
+      "name": "Earliest Homo sapiens fossils (Jebel Irhoud, Morocco)",
+      "short_name": "Homo sapiens",
+      "years_ago": 300000,
+      "uncertainty": "About 300,000 years. The companion dating study gives 315,000 plus or minus 34,000 years (Richter et al. 2017, Nature 546, 293-296).",
+      "uncertain": false,
+      "category": "human",
+      "genesis_day": 6,
+      "genesis_theme": "Humankind",
+      "source": {
+        "citation": "Hublin, J.-J. et al. (2017). New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens. Nature 546, 289-292.",
+        "url": "https://doi.org/10.1038/nature22336"
+      }
+    }
+  ]
+}

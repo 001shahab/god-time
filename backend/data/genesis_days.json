@@ -1,0 +1,11 @@
+{
+  "note": "The six creation days with a short headline and the King James Version reference. Quotations are exact KJV wording.",
+  "days": [
+    {"day": 1, "headline": "Let there be light", "reference": "Genesis 1:3", "summary": "Light"},
+    {"day": 2, "headline": "The firmament", "reference": "Genesis 1:6-8", "summary": "The firmament divides the waters"},
+    {"day": 3, "headline": "Dry land and plants", "reference": "Genesis 1:9-13", "summary": "Dry land, grass, herbs and fruit trees"},
+    {"day": 4, "headline": "Sun, moon and stars", "reference": "Genesis 1:14-19", "summary": "Lights in the firmament of the heaven"},
+    {"day": 5, "headline": "Sea creatures and birds", "reference": "Genesis 1:20-23", "summary": "Life in the waters and fowl in the air"},
+    {"day": 6, "headline": "Land animals and humankind", "reference": "Genesis 1:24-31", "summary": "Beasts of the earth, then man"}
+  ]
+}

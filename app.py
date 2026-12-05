@@ -1,243 +1,197 @@
+"""The Mathematics of God: Interactive Models.
+
+Single entry point. Run it from the repository root:
+
+    python app.py
+
+It builds the React frontend when needed, starts the Flask server (API under /api,
+built frontend as static files) and opens the default browser.
+
+Flags:
+    --port N        port for the app (default 5002)
+    --host H        host to bind (default 127.0.0.1)
+    --dev           run Flask and the Vite dev server side by side
+    --no-build      never build the frontend, serve what is there
+    --no-browser    do not open the browser
+
+© 3S Holding OÜ. Designed and developed by Prof. Shahab Anbarjafari.
 """
-Divine Time Mapping - Flask Application
-A beautiful, elegant interface for exploring the relationship between
-Biblical creation timeline and scientific cosmic timeline.
 
-© 3S Holding OÜ - Design and Developed by Prof. Shahab Anbarjafari
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import webbrowser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+FRONTEND = ROOT / "frontend"
+DIST = FRONTEND / "dist"
+DIST_INDEX = DIST / "index.html"
+VITE_DEV_PORT = 5173
+
+NODE_HELP = """
+The frontend has not been built and Node.js was not found.
+
+Install Node.js 18 or newer from https://nodejs.org (it includes npm),
+then run this command again:
+
+    python app.py
 """
 
-from flask import Flask, render_template, jsonify, request
-import numpy as np
-import json
 
-app = Flask(__name__)
-
-# =============================================================================
-# CONSTANTS AND PARAMETERS
-# =============================================================================
-
-c = 299792458  # Speed of light (m/s)
-SECONDS_PER_DAY = 86400
-SECONDS_PER_YEAR = 3.156e7
-
-# Biblical timeline
-DIVINE_DAYS = 6
-DIVINE_TIME_SECONDS = DIVINE_DAYS * SECONDS_PER_DAY
-
-# Scientific timeline
-COSMIC_AGE_YEARS = 13.8e9  # 13.8 billion years
-COSMIC_AGE_SECONDS = COSMIC_AGE_YEARS * SECONDS_PER_YEAR
-
-# Derived quantities
-GAMMA = COSMIC_AGE_SECONDS / DIVINE_TIME_SECONDS
-BETA = np.sqrt(1 - 1/GAMMA**2)
-T0_YEARS = COSMIC_AGE_YEARS / (2**6 - 1)
-
-# Biblical events for each day
-BIBLICAL_EVENTS = [
-    {"day": 1, "title": "Light from Darkness", "description": "And God said, 'Let there be light'"},
-    {"day": 2, "title": "Firmament (Expanse)", "description": "God made the expanse and separated the waters"},
-    {"day": 3, "title": "Land & Vegetation", "description": "Let the dry land appear with vegetation"},
-    {"day": 4, "title": "Sun, Moon & Stars", "description": "Lights in the expanse of the heavens"},
-    {"day": 5, "title": "Sea Creatures & Birds", "description": "Let the waters swarm with living creatures"},
-    {"day": 6, "title": "Land Animals & Humans", "description": "Let us make man in our image"}
-]
-
-# Scientific correlations
-SCIENTIFIC_EVENTS = [
-    {"day": 1, "title": "Big Bang & First Light", "description": "~380,000 years: Recombination, CMB release"},
-    {"day": 2, "title": "Universe Expansion", "description": "Cosmic structure begins forming"},
-    {"day": 3, "title": "Galaxy Formation", "description": "Heavy elements synthesized in stars"},
-    {"day": 4, "title": "Solar System Formation", "description": "~4.6 Gya: Sun and planets form"},
-    {"day": 5, "title": "Early Life Evolution", "description": "~3.8-0.5 Gya: Cambrian explosion"},
-    {"day": 6, "title": "Complex Life & Humans", "description": "~300 Mya → 300 Kya: Evolution of complex life"}
-]
-
-# =============================================================================
-# MAPPING FUNCTIONS
-# =============================================================================
-
-def divine_to_scientific(t_divine_days):
-    """Convert divine time (days) to scientific time (billion years)."""
-    return T0_YEARS * (2**t_divine_days - 1) / 1e9
+def newest_source_mtime() -> float:
+    """Return the newest modification time among the frontend source files."""
+    newest = 0.0
+    candidates = [FRONTEND / "index.html", FRONTEND / "package.json"]
+    src = FRONTEND / "src"
+    if src.is_dir():
+        candidates.extend(p for p in src.rglob("*") if p.is_file())
+    for path in candidates:
+        if path.is_file():
+            newest = max(newest, path.stat().st_mtime)
+    return newest
 
 
-def scientific_to_divine(t_scientific_gyr):
-    """Inverse mapping: scientific time to divine time."""
-    t_scientific_years = t_scientific_gyr * 1e9
-    return np.log2(t_scientific_years / T0_YEARS + 1)
+def build_is_fresh() -> bool:
+    """True when frontend/dist/index.html exists and is newer than every source file."""
+    if not DIST_INDEX.is_file():
+        return False
+    return DIST_INDEX.stat().st_mtime > newest_source_mtime()
 
 
-def day_duration_cosmic(day_number):
-    """Calculate the cosmic duration of a specific creation day."""
-    return T0_YEARS * 2**(day_number - 1) / 1e9
+def run_streaming(command: list[str], cwd: Path) -> None:
+    """Run a command, streaming its output, and stop the program if it fails."""
+    print(f"  $ npm {' '.join(command[1:])}", flush=True)
+    result = subprocess.run(command, cwd=str(cwd), check=False)
+    if result.returncode != 0:
+        sys.exit(f"\nCommand failed with exit code {result.returncode}. See the output above.")
 
 
-def lorentz_factor(v):
-    """Calculate Lorentz factor for velocity v (as fraction of c)."""
-    return 1 / np.sqrt(1 - v**2)
+def install_dependencies(npm: str) -> None:
+    """Install the frontend dependencies with npm ci, or npm install without a lockfile."""
+    if (FRONTEND / "package-lock.json").is_file():
+        run_streaming([npm, "ci"], FRONTEND)
+    else:
+        run_streaming([npm, "install"], FRONTEND)
 
 
-# =============================================================================
-# API ROUTES
-# =============================================================================
-
-@app.route('/')
-def index():
-    """Render the main page."""
-    return render_template('index.html')
-
-
-@app.route('/api/constants')
-def get_constants():
-    """Return fundamental constants and parameters."""
-    return jsonify({
-        'divine_days': DIVINE_DAYS,
-        'cosmic_age_gyr': COSMIC_AGE_YEARS / 1e9,
-        'gamma': float(GAMMA),
-        'beta': float(BETA),
-        'velocity_diff_from_c': float(1 - BETA),
-        't0_gyr': T0_YEARS / 1e9
-    })
+def ensure_frontend_build() -> None:
+    """Build the frontend if the build is missing or older than the sources."""
+    if build_is_fresh():
+        return
+    npm = shutil.which("npm")
+    if npm is None:
+        if DIST_INDEX.is_file():
+            print("Warning: npm was not found. Serving the existing frontend build, "
+                  "which may be older than the sources.")
+            return
+        sys.exit(NODE_HELP)
+    print("Building the frontend (this happens only when the sources change).")
+    install_dependencies(npm)
+    run_streaming([npm, "run", "build"], FRONTEND)
+    if not DIST_INDEX.is_file():
+        sys.exit("The build finished but frontend/dist/index.html is missing.")
+    # Mark the build as fresh even if the bundler kept an older timestamp.
+    os.utime(DIST_INDEX, None)
 
 
-@app.route('/api/mapping')
-def get_mapping():
-    """Return the complete time mapping data."""
-    days = list(range(1, 7))
-    mapping_data = []
-    
-    for day in days:
-        start_gyr = divine_to_scientific(day - 1)
-        end_gyr = divine_to_scientific(day)
-        duration_gyr = end_gyr - start_gyr
-        
-        mapping_data.append({
-            'day': day,
-            'start_gyr': round(float(start_gyr), 4),
-            'end_gyr': round(float(end_gyr), 4),
-            'duration_gyr': round(float(duration_gyr), 4),
-            'biblical_event': BIBLICAL_EVENTS[day - 1],
-            'scientific_event': SCIENTIFIC_EVENTS[day - 1]
-        })
-    
-    return jsonify({
-        'mapping': mapping_data,
-        'total_divine_days': DIVINE_DAYS,
-        'total_cosmic_gyr': round(divine_to_scientific(6), 4)
-    })
+def start_vite(api_port: int, host: str) -> subprocess.Popen:
+    """Start the Vite dev server as a child process and return its handle."""
+    node = shutil.which("node")
+    npm = shutil.which("npm")
+    if node is None or npm is None:
+        sys.exit("The --dev flag needs Node.js. Install it from https://nodejs.org.")
+    vite_bin = FRONTEND / "node_modules" / "vite" / "bin" / "vite.js"
+    if not vite_bin.is_file():
+        print("Installing frontend dependencies.")
+        install_dependencies(npm)
+    env = dict(os.environ, GODTIME_API_PORT=str(api_port), GODTIME_API_HOST=host)
+    # Running Vite directly with node keeps a single child process, which can be
+    # stopped the same way on macOS, Linux and Windows.
+    command = [node, str(vite_bin), "--port", str(VITE_DEV_PORT), "--strictPort",
+               "--host", host]
+    return subprocess.Popen(command, cwd=str(FRONTEND), env=env)
 
 
-@app.route('/api/convert', methods=['POST'])
-def convert_time():
-    """Convert between divine and scientific time."""
-    data = request.get_json()
-    
-    if 'divine_days' in data:
-        divine_days = float(data['divine_days'])
-        scientific_gyr = divine_to_scientific(divine_days)
-        return jsonify({
-            'divine_days': divine_days,
-            'scientific_gyr': round(float(scientific_gyr), 6)
-        })
-    
-    elif 'scientific_gyr' in data:
-        scientific_gyr = float(data['scientific_gyr'])
-        divine_days = scientific_to_divine(scientific_gyr)
-        return jsonify({
-            'scientific_gyr': scientific_gyr,
-            'divine_days': round(float(divine_days), 6)
-        })
-    
-    return jsonify({'error': 'Invalid input'}), 400
+def stop_process(process: subprocess.Popen | None) -> None:
+    """Stop a child process politely, then by force if it does not exit."""
+    if process is None or process.poll() is not None:
+        return
+    process.terminate()
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait(timeout=5)
 
 
-@app.route('/api/curve')
-def get_curve():
-    """Return points for the mapping curve visualization."""
-    points = []
-    t_divine = np.linspace(0, 6, 200)
-    t_scientific = [divine_to_scientific(t) for t in t_divine]
-    
-    for i in range(len(t_divine)):
-        points.append({
-            'divine': round(float(t_divine[i]), 4),
-            'scientific': round(float(t_scientific[i]), 4)
-        })
-    
-    # Day boundaries
-    boundaries = []
-    for day in range(0, 7):
-        boundaries.append({
-            'day': day,
-            'scientific_gyr': round(float(divine_to_scientific(day)), 4)
-        })
-    
-    return jsonify({
-        'curve_points': points,
-        'boundaries': boundaries
-    })
+def open_browser_later(url: str) -> None:
+    """Open the default browser shortly after the server starts."""
+    timer = threading.Timer(1.0, webbrowser.open, args=(url,))
+    timer.daemon = True
+    timer.start()
 
 
-@app.route('/api/relativity')
-def get_relativity_data():
-    """Return data for relativity visualizations."""
-    # Lorentz factor vs velocity
-    beta_values = np.linspace(0, 0.9999, 100)
-    gamma_values = [lorentz_factor(b) for b in beta_values]
-    
-    lorentz_curve = [
-        {'beta': round(float(b), 6), 'gamma': round(float(g), 2)}
-        for b, g in zip(beta_values, gamma_values)
-    ]
-    
-    # Day durations
-    day_durations = [
-        {'day': d, 'duration_gyr': round(day_duration_cosmic(d), 4)}
-        for d in range(1, 7)
-    ]
-    
-    # Duration ratios (each day is 2x the previous)
-    ratios = [
-        {'transition': f'Day {d}→{d+1}', 'ratio': round(day_duration_cosmic(d+1) / day_duration_cosmic(d), 6)}
-        for d in range(1, 6)
-    ]
-    
-    return jsonify({
-        'lorentz_curve': lorentz_curve,
-        'day_durations': day_durations,
-        'duration_ratios': ratios,
-        'divine_frame_gamma': float(GAMMA),
-        'divine_frame_beta': float(BETA)
-    })
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse the command line flags."""
+    parser = argparse.ArgumentParser(
+        description="The Mathematics of God: Interactive Models")
+    parser.add_argument("--port", type=int, default=5002, help="port (default 5002)")
+    parser.add_argument("--host", default="127.0.0.1", help="host (default 127.0.0.1)")
+    parser.add_argument("--dev", action="store_true",
+                        help="run Flask and the Vite dev server together")
+    parser.add_argument("--no-build", action="store_true",
+                        help="do not build the frontend")
+    parser.add_argument("--no-browser", action="store_true",
+                        help="do not open the browser")
+    return parser.parse_args(argv)
 
 
-@app.route('/api/timeline')
-def get_timeline():
-    """Return data for the dual timeline visualization."""
-    timeline_data = []
-    total_cosmic = 13.8
-    
-    for day in range(1, 7):
-        start_gyr = divine_to_scientific(day - 1)
-        end_gyr = divine_to_scientific(day)
-        duration_gyr = end_gyr - start_gyr
-        
-        timeline_data.append({
-            'day': day,
-            'divine_start': day - 1,
-            'divine_end': day,
-            'cosmic_start_gyr': round(float(start_gyr), 4),
-            'cosmic_end_gyr': round(float(end_gyr), 4),
-            'cosmic_duration_gyr': round(float(duration_gyr), 4),
-            'cosmic_percentage': round(float(duration_gyr / total_cosmic * 100), 2),
-            'biblical': BIBLICAL_EVENTS[day - 1],
-            'scientific': SCIENTIFIC_EVENTS[day - 1]
-        })
-    
-    return jsonify(timeline_data)
+def main(argv: list[str] | None = None) -> None:
+    """Build if needed, then serve the app."""
+    args = parse_args(argv)
+    try:
+        from backend import create_app
+    except ImportError as error:
+        sys.exit(f"Missing Python package ({error.name}). Run:\n\n"
+                 "    pip install -r requirements.txt\n")
+
+    display_host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
+    api_url = f"http://{display_host}:{args.port}"
+    vite: subprocess.Popen | None = None
+
+    if args.dev:
+        vite = start_vite(args.port, args.host)
+        app_url = f"http://{display_host}:{VITE_DEV_PORT}"
+        print(f"\n  App (Vite dev server): {app_url}")
+        print(f"  API (Flask):           {api_url}/api")
+        print("  Press Ctrl+C to stop both.\n", flush=True)
+    else:
+        if not args.no_build:
+            ensure_frontend_build()
+        elif not DIST_INDEX.is_file():
+            sys.exit("No frontend build found. Run without --no-build to create it.")
+        app_url = api_url
+        print(f"\n  The Mathematics of God: Interactive Models\n  Open {app_url}")
+        print("  Press Ctrl+C to stop.\n", flush=True)
+
+    app = create_app(dist_dir=DIST)
+    if not args.no_browser:
+        open_browser_later(app_url)
+    try:
+        app.run(host=args.host, port=args.port, debug=False, threaded=True,
+                use_reloader=False)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        stop_process(vite)
+        print("\nStopped.")
 
 
-if __name__ == '__main__':
-    app.run(debug=True, port=5002)
-
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,110 @@
+"""All API routes, under /api.
+
+Each route validates its inputs, calls pure model code from backend.models and
+returns JSON. Bad input gives HTTP 400 with a clear message.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Callable, Mapping
+
+from flask import Blueprint, jsonify, request
+
+from .jobs import JobQueueFull, runner
+from .models import time_mapping
+from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
+                         json_body)
+
+__all__ = ["api", "ApiError"]
+
+api = Blueprint("api", __name__)
+
+# A job handler is a pair: a function that validates the raw input and returns
+# clean parameters, and a function that runs the simulation.
+JobHandler = tuple[Callable[[Mapping[str, Any]], dict[str, Any]],
+                   Callable[[dict[str, Any], Callable[[float], None]], Any]]
+JOB_HANDLERS: dict[str, JobHandler] = {}
+
+
+@api.get("/health")
+def health():
+    """Simple liveness check."""
+    return jsonify({"status": "ok"})
+
+
+# ---------------------------------------------------------------------------
+# Jobs
+# ---------------------------------------------------------------------------
+
+@api.post("/jobs/<module>")
+def start_job(module: str):
+    """Start a long simulation. Returns {job_id}."""
+    handler = JOB_HANDLERS.get(module)
+    if handler is None:
+        raise ApiError(f"Unknown job type '{module}'.", status=404)
+    validate, run = handler
+    params = validate(json_body(request.get_json(silent=True)))
+    try:
+        job_id = runner.submit(module, params, run)
+    except JobQueueFull as error:
+        raise ApiError(str(error), status=429) from None
+    return jsonify({"job_id": job_id}), 202
+
+
+@api.get("/jobs/<job_id>")
+def job_status(job_id: str):
+    """Return {status, progress, result} for a job."""
+    job = runner.get(job_id)
+    if job is None:
+        raise ApiError("Unknown or expired job.", status=404)
+    return jsonify(job)
+
+
+# ---------------------------------------------------------------------------
+# Module 1. Six Days and Thirteen Billion Years
+# ---------------------------------------------------------------------------
+
+def _time_params(source: Mapping[str, Any]) -> tuple[float, float]:
+    """Read the cosmic age A (Gyr) and the ratio r shared by the time routes."""
+    age = get_float(source, "A", time_mapping.DEFAULT_AGE_GYR, *time_mapping.AGE_RANGE)
+    ratio = get_float(source, "r", time_mapping.DEFAULT_RATIO, *time_mapping.RATIO_RANGE)
+    return round(age, 3), round(ratio, 3)
+
+
+@api.get("/time/constants")
+def time_constants():
+    return jsonify(time_mapping.constants(*_time_params(request.args)))
+
+
+@api.get("/time/mapping")
+def time_mapping_route():
+    return jsonify(time_mapping.mapping(*_time_params(request.args)))
+
+
+@api.post("/time/convert")
+def time_convert():
+    body = json_body(request.get_json(silent=True))
+    age, ratio = _time_params(body)
+    has_divine = body.get("divine_days") is not None
+    has_cosmic = body.get("cosmic_gyr") is not None
+    if has_divine == has_cosmic:
+        raise ApiError("Send exactly one of 'divine_days' or 'cosmic_gyr'.")
+    if has_divine:
+        value = get_float(body, "divine_days", None, 0.0, float(time_mapping.N_DAYS))
+        return jsonify(time_mapping.convert("divine_to_cosmic", value, age, ratio))
+    value = get_float(body, "cosmic_gyr", None, 0.0, age)
+    return jsonify(time_mapping.convert("cosmic_to_divine", value, age, ratio))
+
+
+@api.get("/time/curve")
+def time_curve():
+    return jsonify(time_mapping.curve(*_time_params(request.args)))
+
+
+@api.get("/time/events")
+def time_events():
+    return jsonify(time_mapping.events(*_time_params(request.args)))
+
+
+# -- more routes are added above this line, module by module --
+_UNUSED = (get_bool, get_choice, get_int)
