@@ -12,8 +12,8 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import (ark, fine_tuning, lifespans, numbers, prophecy,
-                     relativity, time_mapping)
+from .models import (ark, bible_code, fine_tuning, lifespans, numbers,
+                     prophecy, relativity, time_mapping)
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -299,6 +299,65 @@ def numbers_large():
     log_p = get_float(a, "lp", -6.0, -15.0, 0.0)
     log_pop = get_float(a, "lN", 9.0, 0.0, 12.0)
     return jsonify(numbers.large_numbers(log_p, log_pop))
+
+
+# ---------------------------------------------------------------------------
+# Module 8. The Bible Code Test
+# ---------------------------------------------------------------------------
+
+def _bible_code_params(body: Mapping[str, Any]) -> dict[str, Any]:
+    raw = body.get("words", ["TORAH", "MOSES"])
+    if isinstance(raw, str):
+        raw = raw.replace(",", " ").split()
+    if not isinstance(raw, list) or not all(isinstance(word, str) for word in raw):
+        raise ApiError("'words' must be a list of words.")
+    words: list[str] = []
+    for word in raw:
+        try:
+            cleaned = bible_code.clean_word(word)
+        except ValueError as error:
+            raise ApiError(str(error)) from None
+        if cleaned not in words:
+            words.append(cleaned)
+    if not 1 <= len(words) <= bible_code.MAX_WORDS:
+        raise ApiError(f"Enter between 1 and {bible_code.MAX_WORDS} words.")
+    skip_min = get_int(body, "skip_min", 2, 1, bible_code.MAX_SKIP)
+    skip_max = get_int(body, "skip_max", 500, 1, bible_code.MAX_SKIP)
+    if skip_min > skip_max:
+        raise ApiError("'skip_min' must not be larger than 'skip_max'.")
+    if len(words) * (skip_max - skip_min + 1) > bible_code.MAX_WORK:
+        raise ApiError("That search is too large. Use fewer words or a narrower skip range "
+                       f"(words times skips must stay under {bible_code.MAX_WORK:,}).")
+    seed = get_int(body, "seed", 1, 0, 2**31 - 1)
+    return {"words": words, "skip_min": skip_min, "skip_max": skip_max, "seed": seed}
+
+
+def _bible_code_run(params: dict[str, Any], progress: Callable[[float], None]) -> Any:
+    return bible_code.run(params["words"], params["skip_min"], params["skip_max"],
+                          params["seed"], progress)
+
+
+JOB_HANDLERS["bible-code"] = (_bible_code_params, _bible_code_run)
+
+
+@api.get("/bible-code/texts")
+def bible_code_texts():
+    return jsonify(bible_code.info())
+
+
+@api.get("/bible-code/grid")
+def bible_code_grid():
+    a = request.args
+    text_id = get_choice(a, "text", "genesis", bible_code.TEXT_IDS)
+    start = get_int(a, "start", 0, 0, 10**7)
+    skip = get_int(a, "skip", 2, -bible_code.MAX_SKIP, bible_code.MAX_SKIP)
+    length = get_int(a, "len", 5, bible_code.MIN_WORD, bible_code.MAX_WORD)
+    seed = get_int(a, "seed", 1, 0, 2**31 - 1)
+    columns = get_int(a, "cols", 21, 5, 41)
+    try:
+        return jsonify(bible_code.grid(text_id, start, skip, length, seed, columns))
+    except ValueError as error:
+        raise ApiError(str(error)) from None
 
 
 # -- more routes are added above this line, module by module --

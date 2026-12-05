@@ -76,6 +76,30 @@ export function formatNumber(
   return unit ? `${text} ${unit}` : text;
 }
 
+/**
+ * Large counts in words: 900 million, 7.9 billion. Smaller values use digit
+ * grouping, and values beyond the trillions use powers of ten.
+ */
+export function formatLarge(value: number, digits = 2): string {
+  const abs = Math.abs(value);
+  if (!Number.isFinite(value) || abs >= 1e15) return formatNumber(value, { digits });
+  const scales: [number, string][] = [
+    [1e12, 'trillion'],
+    [1e9, 'billion'],
+    [1e6, 'million'],
+  ];
+  for (const [size, name] of scales) {
+    if (abs >= size) {
+      const scaled = Number((value / size).toPrecision(digits));
+      // Rounding can carry 999.6 million up to 1,000 million.
+      if (Math.abs(scaled) >= 1000) continue;
+      return `${plain(scaled, digits)} ${name}`;
+    }
+  }
+  if (abs >= 999_500) return `1 million`;
+  return formatInt(Math.round(value));
+}
+
 /** Whole numbers with digit grouping and no rounding: 100,000. */
 export function formatInt(value: number): string {
   return withMinus(new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(value));

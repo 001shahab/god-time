@@ -1267,6 +1267,10 @@ select.input {
     white-space: normal;
   }
 
+  .table-cards tbody td.right {
+    text-align: left;
+  }
+
   .table-cards tbody td::before {
     content: attr(data-label);
     font-size: var(--text-xs);

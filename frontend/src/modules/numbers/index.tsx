@@ -10,7 +10,7 @@ import { SliderField } from '../../components/SliderField';
 import { useApi } from '../../hooks/useApi';
 import { useElementWidth } from '../../hooks/useElementWidth';
 import { tidy, useUrlState } from '../../hooks/useUrlState';
-import { formatFixed, formatInt, formatNumber, formatPercent, formatPowerOfTen, formatProbability } from '../../utils/format';
+import { formatFixed, formatInt, formatLarge, formatNumber, formatPercent, formatPowerOfTen, formatProbability } from '../../utils/format';
 import type { BirthdayResponse, CensusResponse, LargeNumbersResponse, LittlewoodResponse, PropertiesResponse } from './types';
 import './numbers.css';
 
@@ -35,12 +35,7 @@ const SOURCES: Source[] = [
 
 const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, value));
 
-function people(log10: number): string {
-  const value = 10 ** log10;
-  if (value >= 1e9) return `${formatNumber(value / 1e9, { digits: 2, style: 'plain' })} billion`;
-  if (value >= 1e6) return `${formatNumber(value / 1e6, { digits: 2, style: 'plain' })} million`;
-  return formatInt(Math.round(value));
-}
+const people = (log10: number) => formatLarge(10 ** log10);
 
 function CensusChart({ rows }: { rows: CensusResponse['per_property'] }) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
