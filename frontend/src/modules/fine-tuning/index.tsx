@@ -7,7 +7,7 @@ import { ResultActions } from '../../components/ResultActions';
 import { SliderField } from '../../components/SliderField';
 import { useApi } from '../../hooks/useApi';
 import { tidy, useUrlState } from '../../hooks/useUrlState';
-import { formatFixed, formatNumber, superscript } from '../../utils/format';
+import { formatFixed, formatNumber, formatPowerOfTen } from '../../utils/format';
 import type { Hypothesis, HypothesisResult, PosteriorResponse, PresetsResponse, Wording } from './types';
 
 const DEFAULTS = { pc: 0.49, pd: 0.5, pm: 0.01, lf: -10, lN: 100, lped: -0.30103, w: 'some', log: false };
@@ -23,18 +23,7 @@ const ORDER: Hypothesis[] = ['C', 'D', 'M'];
 
 const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, value));
 
-/** A power of ten, written from its exponent so that 10^500 is no problem. */
-function power(log10: number | null, digits = 2): string {
-  if (log10 === null) return '0';
-  if (log10 > -4 && log10 < 6) return formatNumber(10 ** log10, { digits });
-  let exponent = Math.floor(log10 + 1e-9);
-  let head = (10 ** (log10 - exponent)).toFixed(Math.max(0, digits - 1));
-  if (Number(head) >= 10) {
-    exponent += 1;
-    head = (1).toFixed(Math.max(0, digits - 1));
-  }
-  return Number(head) === 1 ? `10${superscript(exponent)}` : `${head} × 10${superscript(exponent)}`;
-}
+const power = formatPowerOfTen;
 
 /** A probability with enough digits near 0 and near 1. */
 function prob(h: HypothesisResult): string {

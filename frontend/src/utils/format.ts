@@ -141,3 +141,19 @@ export function formatHoursMinutes(hours: number, minutes: number): string {
   }
   return `${hours} h ${whole} min`;
 }
+
+/**
+ * A number given by its base-10 logarithm, so that values such as 10⁵⁰⁰ or
+ * 10⁻³⁰⁰ never have to exist as ordinary numbers. Pass null for zero.
+ */
+export function formatPowerOfTen(log10: number | null, digits = 2): string {
+  if (log10 === null) return '0';
+  if (log10 > -4 && log10 < 6) return formatNumber(10 ** log10, { digits });
+  let exponent = Math.floor(log10 + 1e-9);
+  let head = (10 ** (log10 - exponent)).toFixed(Math.max(0, digits - 1));
+  if (Number(head) >= 10) {
+    exponent += 1;
+    head = (1).toFixed(Math.max(0, digits - 1));
+  }
+  return Number(head) === 1 ? `10${superscript(exponent)}` : `${head} × 10${superscript(exponent)}`;
+}

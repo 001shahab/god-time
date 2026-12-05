@@ -1,0 +1,26 @@
+{
+  "note": "Illustrative inputs for Chapter 17. They are not measurements. The author can edit this file: change a probability, add a passage, or rename one. P(E|H) is the probability of the match if the prophecy is genuine. P(E|not H) is the probability of the match by other means, such as chance, vague wording or later editing.",
+  "default_prior": 0.5,
+  "presets": [
+    {
+      "id": "believer",
+      "name": "Believer",
+      "description": "Thinks a match by other means is very unlikely for each passage.",
+      "passages": [
+        {"name": "Passage 1", "p_e_given_h": 0.9, "p_e_given_not_h": 0.01},
+        {"name": "Passage 2", "p_e_given_h": 0.9, "p_e_given_not_h": 0.005},
+        {"name": "Passage 3", "p_e_given_h": 0.9, "p_e_given_not_h": 0.02}
+      ]
+    },
+    {
+      "id": "sceptic",
+      "name": "Sceptic",
+      "description": "Thinks each match could quite easily arise by other means.",
+      "passages": [
+        {"name": "Passage 1", "p_e_given_h": 0.9, "p_e_given_not_h": 0.3},
+        {"name": "Passage 2", "p_e_given_h": 0.9, "p_e_given_not_h": 0.2},
+        {"name": "Passage 3", "p_e_given_h": 0.9, "p_e_given_not_h": 0.25}
+      ]
+    }
+  ]
+}

@@ -12,7 +12,8 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import ark, fine_tuning, lifespans, relativity, time_mapping
+from .models import (ark, fine_tuning, lifespans, prophecy, relativity,
+                     time_mapping)
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -206,5 +207,57 @@ def fine_tuning_presets():
     return jsonify(fine_tuning.presets(log_f, log_n))
 
 
+# ---------------------------------------------------------------------------
+# Module 6. Prophecy and Probability
+# ---------------------------------------------------------------------------
+
+@api.get("/prophecy/presets")
+def prophecy_presets():
+    return jsonify(prophecy.presets())
+
+
+@api.post("/prophecy/bayes")
+def prophecy_bayes():
+    body = json_body(request.get_json(silent=True))
+    prior = get_float(body, "prior", None, prophecy.PRIOR_MIN, prophecy.PRIOR_MAX)
+    raw = body.get("passages")
+    if not isinstance(raw, list) or not 1 <= len(raw) <= prophecy.MAX_PASSAGES:
+        raise ApiError(f"'passages' must be a list of 1 to {prophecy.MAX_PASSAGES} items.")
+    passages = []
+    for item in raw:
+        if not isinstance(item, dict):
+            raise ApiError("Each passage must be an object.")
+        name = item.get("name")
+        passages.append({
+            "name": str(name)[:60] if name else None,
+            "p_e_given_h": get_float(item, "p_e_given_h", None, 1e-12, 1.0),
+            "p_e_given_not_h": get_float(item, "p_e_given_not_h", None, 1e-12, 1.0),
+        })
+    return jsonify(prophecy.bayes(prior, passages))
+
+
+@api.get("/prophecy/cromwell")
+def prophecy_cromwell():
+    total = get_float(request.args, "db", 20.0, -300.0, 300.0)
+    return jsonify({"total_decibans": total, "rows": prophecy.cromwell(total)})
+
+
+@api.get("/prophecy/independence")
+def prophecy_independence():
+    a = request.args
+    k = get_int(a, "k", 8, 1, 200)
+    p = get_float(a, "p", 0.1, 1e-9, 1.0)
+    rho = get_float(a, "rho", 0.0, 0.0, 1.0)
+    return jsonify(prophecy.independence(k, p, rho))
+
+
+@api.get("/prophecy/passages")
+def prophecy_passages():
+    a = request.args
+    m = get_int(a, "M", 300, 1, 100_000)
+    p = get_float(a, "p", 0.01, 1e-9, 1.0)
+    return jsonify(prophecy.many_passages(m, p))
+
+
 # -- more routes are added above this line, module by module --
-_UNUSED = (get_bool, get_choice, get_int)
+_UNUSED = (get_bool,)

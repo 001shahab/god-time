@@ -32,9 +32,14 @@ interface Options {
  * The previous answer stays visible while the next one loads, so charts do not flicker.
  * Pass null as the path to skip the request.
  */
-export function useApi<T>(path: string | null, params?: Params, options: Options = {}): ApiState<T> {
+export function useApi<T>(
+  path: string | null,
+  params?: Params | Record<string, unknown>,
+  options: Options = {},
+): ApiState<T> {
   const { post = false, debounceMs = 90 } = options;
-  const query = buildQuery(params);
+  // A POST body may hold nested values. A query string holds plain values only.
+  const query = post ? '' : buildQuery(params as Params | undefined);
   const body = post ? JSON.stringify(params ?? {}) : '';
   const key = path === null ? null : `${post ? 'POST' : 'GET'} ${path}?${post ? body : query}`;
 
