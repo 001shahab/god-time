@@ -11,7 +11,7 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import lifespans, relativity, time_mapping
+from .models import ark, lifespans, relativity, time_mapping
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -139,6 +139,38 @@ def relativity_gps():
 @api.get("/lifespans")
 def lifespans_route():
     return jsonify(lifespans.analysis())
+
+
+# ---------------------------------------------------------------------------
+# Module 4. The Ark
+# ---------------------------------------------------------------------------
+
+@api.get("/ark/stability")
+def ark_stability():
+    a = request.args
+    length = get_float(a, "L", 300.0, 10.0, 2000.0)
+    breadth = get_float(a, "B", 50.0, 2.0, 1000.0)
+    depth = get_float(a, "D", 30.0, 2.0, 1000.0)
+    draft = get_float(a, "T", depth / 2.0, 0.1, 1000.0)
+    if draft >= depth:
+        raise ApiError("The draft 'T' must be less than the depth 'D'.")
+    cubit = get_float(a, "cubit", ark.CUBIT_PRESETS["common"], 0.3, 0.7)
+    kg = get_float(a, "kg", 0.5, 0.0, 1.5)
+    density = get_float(a, "rho", 1025.0, 900.0, 1100.0)
+    return jsonify(ark.stability(round(length, 3), round(breadth, 3), round(depth, 3),
+                                 round(draft, 3), round(cubit, 5), round(kg, 4),
+                                 round(density, 2)))
+
+
+@api.get("/ark/heatmap")
+def ark_heatmap():
+    a = request.args
+    length = get_float(a, "L", 300.0, 10.0, 2000.0)
+    draft_fraction = get_float(a, "draft", 0.5, 0.05, 0.95)
+    kg = get_float(a, "kg", 0.5, 0.0, 1.5)
+    cubit = get_float(a, "cubit", ark.CUBIT_PRESETS["common"], 0.3, 0.7)
+    return jsonify(ark.heatmap(round(length, 3), round(draft_fraction, 4), round(kg, 4),
+                               round(cubit, 5)))
 
 
 # -- more routes are added above this line, module by module --
