@@ -12,8 +12,8 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import (ark, bible_code, fine_tuning, lifespans, numbers,
-                     prophecy, relativity, time_mapping)
+from .models import (ark, bible_code, fine_tuning, game_theory, lifespans,
+                     numbers, prophecy, relativity, time_mapping)
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -358,6 +358,51 @@ def bible_code_grid():
         return jsonify(bible_code.grid(text_id, start, skip, length, seed, columns))
     except ValueError as error:
         raise ApiError(str(error)) from None
+
+
+# ---------------------------------------------------------------------------
+# Module 9. Forgiveness Wins
+# ---------------------------------------------------------------------------
+
+def _forgiveness_params(body: Mapping[str, Any]) -> dict[str, Any]:
+    payoffs = [get_float(body, name, default, 0.0, 100.0)
+               for name, default in (("T", 5.0), ("R", 3.0), ("P", 1.0), ("S", 0.0))]
+    if not game_theory.valid_payoffs(*payoffs):
+        raise ApiError("The payoffs must satisfy T > R > P > S and 2R > T + S.")
+    raw = body.get("strategies", list(game_theory.DEFAULT_STRATEGIES))
+    if isinstance(raw, str):
+        raw = raw.replace(",", " ").split()
+    if not isinstance(raw, list) or not all(isinstance(name, str) for name in raw):
+        raise ApiError("'strategies' must be a list of strategy names.")
+    chosen = [name.upper() for name in raw]
+    unknown = [name for name in chosen if name not in game_theory.STRATEGIES]
+    if unknown:
+        raise ApiError(f"Unknown strategy '{unknown[0]}'. Choose from: "
+                       + ", ".join(game_theory.STRATEGIES) + ".")
+    if len(set(chosen)) != len(chosen) or len(chosen) < 2:
+        raise ApiError("Choose at least two different strategies.")
+    # Keep one fixed order, so the same set always gives the same result.
+    strategies = [name for name in game_theory.STRATEGIES if name in chosen]
+    q = None if body.get("q") is None else get_float(body, "q", 1.0 / 3.0, 0.0, 1.0)
+    return {
+        "strategies": strategies,
+        "payoffs": payoffs,
+        "eps": get_float(body, "eps", 0.05, 0.0, 0.5),
+        "rounds": get_int(body, "rounds", 200, 10, 1000),
+        "reps": get_int(body, "reps", 5000, 100, 20_000),
+        "seed": get_int(body, "seed", game_theory.DEFAULT_SEED, 0, 2**31 - 1),
+        "q": q,
+        "generations": get_int(body, "generations", 1000, 10, 5000),
+    }
+
+
+def _forgiveness_run(params: dict[str, Any], progress: Callable[[float], None]) -> Any:
+    return game_theory.tournament(
+        params["strategies"], tuple(params["payoffs"]), params["eps"], params["rounds"],
+        params["reps"], params["seed"], params["q"], params["generations"], progress=progress)
+
+
+JOB_HANDLERS["forgiveness"] = (_forgiveness_params, _forgiveness_run)
 
 
 # -- more routes are added above this line, module by module --
