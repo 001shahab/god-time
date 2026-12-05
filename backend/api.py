@@ -11,7 +11,7 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import relativity, time_mapping
+from .models import lifespans, relativity, time_mapping
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -130,6 +130,15 @@ def relativity_verse():
 @api.get("/relativity/gps")
 def relativity_gps():
     return jsonify(relativity.gps())
+
+
+# ---------------------------------------------------------------------------
+# Module 3. The Lifespans of the Patriarchs
+# ---------------------------------------------------------------------------
+
+@api.get("/lifespans")
+def lifespans_route():
+    return jsonify(lifespans.analysis())
 
 
 # -- more routes are added above this line, module by module --

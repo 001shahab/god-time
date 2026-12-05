@@ -1,0 +1,294 @@
+{
+  "note": "Ages at death from the King James Version. Generation 0 is Shem. Every age was checked against the text.",
+  "translation": "King James Version",
+  "source": {
+    "citation": "The Holy Bible, King James Version. Genesis 5, 9, 11, 25, 35 and 47; Exodus 6; Deuteronomy 34.",
+    "url": "https://www.gutenberg.org/ebooks/10"
+  },
+  "reference_lines": [
+    {
+      "years": 120,
+      "reference": "Genesis 6:3",
+      "text": "And the LORD said, My spirit shall not always strive with man, for that he also is flesh: yet his days shall be an hundred and twenty years."
+    },
+    {
+      "years": 70,
+      "reference": "Psalm 90:10",
+      "text": "The days of our years are threescore years and ten; and if by reason of strength they be fourscore years, yet is their strength labour and sorrow; for it is soon cut off, and we fly away."
+    }
+  ],
+  "step_groups": [
+    {
+      "label": "Shem",
+      "from": 0,
+      "to": 0
+    },
+    {
+      "label": "Arphaxad to Eber",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "label": "Peleg to Terah",
+      "from": 4,
+      "to": 8
+    },
+    {
+      "label": "Abraham to Moses",
+      "from": 9,
+      "to": 15
+    }
+  ],
+  "people": [
+    {
+      "name": "Adam",
+      "age": 930,
+      "reference": "Genesis 5:5",
+      "era": "before the flood",
+      "generation": -10,
+      "position": 0
+    },
+    {
+      "name": "Seth",
+      "age": 912,
+      "reference": "Genesis 5:8",
+      "era": "before the flood",
+      "generation": -9,
+      "position": 1
+    },
+    {
+      "name": "Enos",
+      "age": 905,
+      "reference": "Genesis 5:11",
+      "era": "before the flood",
+      "generation": -8,
+      "position": 2
+    },
+    {
+      "name": "Cainan",
+      "age": 910,
+      "reference": "Genesis 5:14",
+      "era": "before the flood",
+      "generation": -7,
+      "position": 3
+    },
+    {
+      "name": "Mahalaleel",
+      "age": 895,
+      "reference": "Genesis 5:17",
+      "era": "before the flood",
+      "generation": -6,
+      "position": 4
+    },
+    {
+      "name": "Jared",
+      "age": 962,
+      "reference": "Genesis 5:20",
+      "era": "before the flood",
+      "generation": -5,
+      "position": 5
+    },
+    {
+      "name": "Enoch",
+      "age": 365,
+      "reference": "Genesis 5:23",
+      "era": "before the flood",
+      "generation": -4,
+      "position": 6,
+      "excluded": true,
+      "note": "Excluded: the text says God took him (Genesis 5:24)."
+    },
+    {
+      "name": "Methuselah",
+      "age": 969,
+      "reference": "Genesis 5:27",
+      "era": "before the flood",
+      "generation": -3,
+      "position": 7
+    },
+    {
+      "name": "Lamech",
+      "age": 777,
+      "reference": "Genesis 5:31",
+      "era": "before the flood",
+      "generation": -2,
+      "position": 8
+    },
+    {
+      "name": "Noah",
+      "age": 950,
+      "reference": "Genesis 9:29",
+      "era": "before the flood",
+      "generation": -1,
+      "position": 9
+    },
+    {
+      "name": "Shem",
+      "age": 600,
+      "reference": "Genesis 11:10-11",
+      "era": "after the flood",
+      "generation": 0,
+      "position": 10,
+      "sum_of": [
+        100,
+        500
+      ],
+      "note": "The text gives two figures, 100 and 500 years. The age is their sum."
+    },
+    {
+      "name": "Arphaxad",
+      "age": 438,
+      "reference": "Genesis 11:12-13",
+      "era": "after the flood",
+      "generation": 1,
+      "position": 11,
+      "sum_of": [
+        35,
+        403
+      ],
+      "note": "The text gives two figures, 35 and 403 years. The age is their sum."
+    },
+    {
+      "name": "Salah",
+      "age": 433,
+      "reference": "Genesis 11:14-15",
+      "era": "after the flood",
+      "generation": 2,
+      "position": 12,
+      "sum_of": [
+        30,
+        403
+      ],
+      "note": "The text gives two figures, 30 and 403 years. The age is their sum."
+    },
+    {
+      "name": "Eber",
+      "age": 464,
+      "reference": "Genesis 11:16-17",
+      "era": "after the flood",
+      "generation": 3,
+      "position": 13,
+      "sum_of": [
+        34,
+        430
+      ],
+      "note": "The text gives two figures, 34 and 430 years. The age is their sum."
+    },
+    {
+      "name": "Peleg",
+      "age": 239,
+      "reference": "Genesis 11:18-19",
+      "era": "after the flood",
+      "generation": 4,
+      "position": 14,
+      "sum_of": [
+        30,
+        209
+      ],
+      "note": "The text gives two figures, 30 and 209 years. The age is their sum."
+    },
+    {
+      "name": "Reu",
+      "age": 239,
+      "reference": "Genesis 11:20-21",
+      "era": "after the flood",
+      "generation": 5,
+      "position": 15,
+      "sum_of": [
+        32,
+        207
+      ],
+      "note": "The text gives two figures, 32 and 207 years. The age is their sum."
+    },
+    {
+      "name": "Serug",
+      "age": 230,
+      "reference": "Genesis 11:22-23",
+      "era": "after the flood",
+      "generation": 6,
+      "position": 16,
+      "sum_of": [
+        30,
+        200
+      ],
+      "note": "The text gives two figures, 30 and 200 years. The age is their sum."
+    },
+    {
+      "name": "Nahor",
+      "age": 148,
+      "reference": "Genesis 11:24-25",
+      "era": "after the flood",
+      "generation": 7,
+      "position": 17,
+      "sum_of": [
+        29,
+        119
+      ],
+      "note": "The text gives two figures, 29 and 119 years. The age is their sum."
+    },
+    {
+      "name": "Terah",
+      "age": 205,
+      "reference": "Genesis 11:32",
+      "era": "after the flood",
+      "generation": 8,
+      "position": 18
+    },
+    {
+      "name": "Abraham",
+      "age": 175,
+      "reference": "Genesis 25:7",
+      "era": "after the flood",
+      "generation": 9,
+      "position": 19
+    },
+    {
+      "name": "Isaac",
+      "age": 180,
+      "reference": "Genesis 35:28",
+      "era": "after the flood",
+      "generation": 10,
+      "position": 20
+    },
+    {
+      "name": "Jacob",
+      "age": 147,
+      "reference": "Genesis 47:28",
+      "era": "after the flood",
+      "generation": 11,
+      "position": 21
+    },
+    {
+      "name": "Levi",
+      "age": 137,
+      "reference": "Exodus 6:16",
+      "era": "after the flood",
+      "generation": 12,
+      "position": 22
+    },
+    {
+      "name": "Kohath",
+      "age": 133,
+      "reference": "Exodus 6:18",
+      "era": "after the flood",
+      "generation": 13,
+      "position": 23
+    },
+    {
+      "name": "Amram",
+      "age": 137,
+      "reference": "Exodus 6:20",
+      "era": "after the flood",
+      "generation": 14,
+      "position": 24
+    },
+    {
+      "name": "Moses",
+      "age": 120,
+      "reference": "Deuteronomy 34:7",
+      "era": "after the flood",
+      "generation": 15,
+      "position": 25
+    }
+  ]
+}

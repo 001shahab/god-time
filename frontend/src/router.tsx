@@ -7,6 +7,7 @@ import Home from './pages/Home';
 const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   'six-days': lazy(() => import('./modules/six-days')),
   'thousand-years': lazy(() => import('./modules/thousand-years')),
+  lifespans: lazy(() => import('./modules/lifespans')),
 };
 
 const About = lazy(() => import('./pages/About'));
