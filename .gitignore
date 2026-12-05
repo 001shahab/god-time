@@ -1,2 +1,15 @@
+# Python
 myenv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node (the built frontend in frontend/dist is committed on purpose)
+node_modules/
+
+# Local files
 *.pdf
+.DS_Store
+prophetic_timeline*.png
