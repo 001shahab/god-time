@@ -12,8 +12,8 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import (ark, fine_tuning, lifespans, prophecy, relativity,
-                     time_mapping)
+from .models import (ark, fine_tuning, lifespans, numbers, prophecy,
+                     relativity, time_mapping)
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -257,6 +257,48 @@ def prophecy_passages():
     m = get_int(a, "M", 300, 1, 100_000)
     p = get_float(a, "p", 0.01, 1e-9, 1.0)
     return jsonify(prophecy.many_passages(m, p))
+
+
+# ---------------------------------------------------------------------------
+# Module 7. The Numbers of Scripture
+# ---------------------------------------------------------------------------
+
+@api.get("/numbers/properties")
+def numbers_properties():
+    n = get_int(request.args, "n", 153, 1, numbers.MAX_N)
+    return jsonify(numbers.properties(n))
+
+
+@api.get("/numbers/census")
+def numbers_census():
+    limit = get_int(request.args, "limit", 1000, 10, numbers.MAX_N)
+    return jsonify(numbers.census(limit))
+
+
+@api.get("/numbers/birthday")
+def numbers_birthday():
+    a = request.args
+    group = get_int(a, "n", 23, 1, 100)
+    trials = get_int(a, "trials", 20_000, 100, 200_000)
+    seed = get_int(a, "seed", 1, 0, 2**31 - 1)
+    return jsonify(numbers.birthday(group, trials, seed))
+
+
+@api.get("/numbers/littlewood")
+def numbers_littlewood():
+    a = request.args
+    rate = get_float(a, "rate", 1.0, 0.01, 100.0)
+    hours = get_float(a, "hours", 8.0, 0.5, 24.0)
+    one_in = get_float(a, "odds", 1e6, 10.0, 1e12)
+    return jsonify(numbers.littlewood(rate, hours, one_in))
+
+
+@api.get("/numbers/large-numbers")
+def numbers_large():
+    a = request.args
+    log_p = get_float(a, "lp", -6.0, -15.0, 0.0)
+    log_pop = get_float(a, "lN", 9.0, 0.0, 12.0)
+    return jsonify(numbers.large_numbers(log_p, log_pop))
 
 
 # -- more routes are added above this line, module by module --
