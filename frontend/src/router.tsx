@@ -9,6 +9,7 @@ const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   'thousand-years': lazy(() => import('./modules/thousand-years')),
   lifespans: lazy(() => import('./modules/lifespans')),
   ark: lazy(() => import('./modules/ark')),
+  'fine-tuning': lazy(() => import('./modules/fine-tuning')),
 };
 
 const About = lazy(() => import('./pages/About'));

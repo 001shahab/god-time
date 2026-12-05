@@ -59,3 +59,27 @@ export const CHART = {
   tick: { fontSize: 12, fill: '#5b6472' },
   margin: { top: 8, right: 12, bottom: 4, left: 0 },
 } as const;
+
+interface BarLabelProps {
+  x?: number | string;
+  y?: number | string;
+  width?: number | string;
+  height?: number | string;
+  value?: number | string;
+}
+
+/** A value label at the end of a horizontal bar. It never wraps. Use as LabelList content. */
+export function barEndLabel({ x, y, width, height, value }: BarLabelProps) {
+  return (
+    <text
+      x={Number(x) + Math.max(0, Number(width)) + 8}
+      y={Number(y) + Number(height) / 2}
+      dominantBaseline="central"
+      fontSize={13}
+      fontWeight={700}
+      fill="#111827"
+    >
+      {value}
+    </text>
+  );
+}

@@ -1,0 +1,37 @@
+{
+  "note": "The three readers of Chapter 14. All numbers are illustrative. They are not measurements.",
+  "defaults": {"log10_f": -10, "log10_n": 100},
+  "presets": [
+    {
+      "id": "believer",
+      "name": "Believer",
+      "description": "Thinks design is as likely as not, and gives the multiverse little weight.",
+      "priors": {"C": 0.49, "D": 0.50, "M": 0.01},
+      "p_e_given_d": 0.5
+    },
+    {
+      "id": "sceptic_a",
+      "name": "Sceptic A",
+      "description": "Gives design one chance in a thousand, but grants that a designer might want life.",
+      "priors": {"C": 0.499, "D": 0.001, "M": 0.5},
+      "p_e_given_d": 0.01
+    },
+    {
+      "id": "sceptic_b",
+      "name": "Sceptic B",
+      "description": "As Sceptic A, but doubts that a designer would make a universe like this one.",
+      "priors": {"C": 0.499, "D": 0.001, "M": 0.5},
+      "p_e_given_d": 1e-12
+    }
+  ],
+  "sources": [
+    {
+      "citation": "Hacking, I. (1987). The inverse gambler's fallacy: the argument from design. The anthropic principle applied to Wheeler universes. Mind 96, 331-340.",
+      "url": "https://doi.org/10.1093/mind/XCVI.383.331"
+    },
+    {
+      "citation": "White, R. (2000). Fine-tuning and multiple universes. Noûs 34, 260-276.",
+      "url": "https://doi.org/10.1111/0029-4624.00210"
+    }
+  ]
+}

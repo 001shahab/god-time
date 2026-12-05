@@ -6,12 +6,13 @@ returns JSON. Bad input gives HTTP 400 with a clear message.
 
 from __future__ import annotations
 
+import math
 from typing import Any, Callable, Mapping
 
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import ark, lifespans, relativity, time_mapping
+from .models import ark, fine_tuning, lifespans, relativity, time_mapping
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -171,6 +172,38 @@ def ark_heatmap():
     cubit = get_float(a, "cubit", ark.CUBIT_PRESETS["common"], 0.3, 0.7)
     return jsonify(ark.heatmap(round(length, 3), round(draft_fraction, 4), round(kg, 4),
                                round(cubit, 5)))
+
+
+# ---------------------------------------------------------------------------
+# Module 5. Fine-Tuning and Bayes
+# ---------------------------------------------------------------------------
+
+LOG_F_RANGE = (-300.0, 0.0)
+LOG_N_RANGE = (0.0, 500.0)
+
+
+@api.get("/fine-tuning/posterior")
+def fine_tuning_posterior():
+    a = request.args
+    prior_c = get_float(a, "pc", 0.49, 0.0, 1.0)
+    prior_d = get_float(a, "pd", 0.50, 0.0, 1.0)
+    prior_m = get_float(a, "pm", 0.01, 0.0, 1.0)
+    if prior_c + prior_d + prior_m <= 0.0:
+        raise ApiError("At least one prior must be greater than zero.")
+    log_f = get_float(a, "lf", -10.0, *LOG_F_RANGE)
+    log_n = get_float(a, "lN", 100.0, *LOG_N_RANGE)
+    log_ped = get_float(a, "lped", math.log10(0.5), -300.0, 0.0)
+    wording = get_choice(a, "w", "some", fine_tuning.WORDINGS)
+    return jsonify(fine_tuning.posterior(prior_c, prior_d, prior_m, log_f, log_n, log_ped,
+                                         wording))
+
+
+@api.get("/fine-tuning/presets")
+def fine_tuning_presets():
+    a = request.args
+    log_f = get_float(a, "lf", -10.0, *LOG_F_RANGE)
+    log_n = get_float(a, "lN", 100.0, *LOG_N_RANGE)
+    return jsonify(fine_tuning.presets(log_f, log_n))
 
 
 # -- more routes are added above this line, module by module --
