@@ -1,0 +1,60 @@
+/* Design tokens. One calm palette, one type family, one spacing scale. */
+:root {
+  /* Colour */
+  --navy: #1f3864;
+  --navy-strong: #162a4d;
+  --navy-soft: #e9edf5;
+  --navy-faint: #f4f6fa;
+  --teal: #0f766e;
+  --teal-soft: #e3f2f0;
+  --amber: #b45309;
+  --amber-soft: #fdf3e1;
+  --ink: #111827;
+  --ink-2: #374151;
+  --ink-3: #5b6472;
+  --line: #e4e7ec;
+  --line-strong: #cfd4dc;
+  --panel: #f5f6f8;
+  --bg: #ffffff;
+  --good: #166534;
+  --good-soft: #e7f4ec;
+  --bad: #9b1c1c;
+  --bad-soft: #fbeaea;
+
+  /* The six creation days, a single ramp from pale to navy */
+  --day-1: #dde5f3;
+  --day-2: #bccbe6;
+  --day-3: #96acd6;
+  --day-4: #6d8bc2;
+  --day-5: #3f62a3;
+  --day-6: #1f3864;
+
+  /* Type */
+  --font: Arial, Helvetica, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --text-3xl: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  /* Shape */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+  --focus: 0 0 0 3px #ffffff, 0 0 0 6px #1f3864;
+  --container: 1120px;
+  --header-h: 60px;
+}
