@@ -6,6 +6,7 @@ import Home from './pages/Home';
 // Each module is its own chunk, loaded on first visit.
 const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   'six-days': lazy(() => import('./modules/six-days')),
+  'thousand-years': lazy(() => import('./modules/thousand-years')),
 };
 
 const About = lazy(() => import('./pages/About'));

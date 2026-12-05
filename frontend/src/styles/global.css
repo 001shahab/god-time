@@ -1562,3 +1562,90 @@ select.input {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Small shared pieces used by several modules ---------- */
+
+.nines {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.diagram text {
+  font-family: var(--font);
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+
+.diagram .strong {
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.key i {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.key i.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.key i.dash {
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px);
+}
+
+.card-title {
+  font-size: var(--text-md);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  color: var(--ink-2);
+}
+
+/* Labels are set in capitals. Greek letters and symbols keep their case. */
+.keep-case {
+  text-transform: none;
+}
+
+.field-value {
+  white-space: nowrap;
+}

@@ -86,14 +86,6 @@
   }
 }
 
-.nines {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--navy);
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-
 .compare-bars {
   display: flex;
   flex-direction: column;

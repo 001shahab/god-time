@@ -11,7 +11,7 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import time_mapping
+from .models import relativity, time_mapping
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -104,6 +104,32 @@ def time_curve():
 @api.get("/time/events")
 def time_events():
     return jsonify(time_mapping.events(*_time_params(request.args)))
+
+
+# ---------------------------------------------------------------------------
+# Module 2. A Thousand Years as One Day
+# ---------------------------------------------------------------------------
+
+@api.get("/relativity/twin")
+def relativity_twin():
+    beta = get_float(request.args, "v", 0.8, 0.0, relativity.MAX_BETA)
+    years = get_float(request.args, "T", 10.0, 0.001, relativity.MAX_YEARS)
+    return jsonify(relativity.twin(beta, years))
+
+
+@api.get("/relativity/gamma-curve")
+def relativity_gamma_curve():
+    return jsonify({"points": relativity.gamma_curve()})
+
+
+@api.get("/relativity/verse")
+def relativity_verse():
+    return jsonify(relativity.thousand_years_as_one_day())
+
+
+@api.get("/relativity/gps")
+def relativity_gps():
+    return jsonify(relativity.gps())
 
 
 # -- more routes are added above this line, module by module --

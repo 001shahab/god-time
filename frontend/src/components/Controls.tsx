@@ -96,7 +96,7 @@ export function SelectField<T extends string>({ label, value, options, onChange 
 }
 
 interface StatProps {
-  label: string;
+  label: ReactNode;
   value: ReactNode;
   sub?: ReactNode;
   big?: boolean;

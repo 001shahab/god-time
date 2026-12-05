@@ -564,13 +564,13 @@ export default function SixDays() {
         {c ? (
           <div className="card stack-lg">
             <div className="grid-3">
-              <Stat label="Lorentz factor γ" value={formatNumber(c.gamma)} sub="Cosmic age divided by six days" />
+              <Stat label={<>Lorentz factor <span className="keep-case">γ</span></>} value={formatNumber(c.gamma)} sub="Cosmic age divided by six days" />
               <Stat
-                label="Speed, v/c"
+                label={<>Speed, <span className="keep-case">v/c</span></>}
                 value={<span className="nines">0.{'9'.repeat(c.beta_nines)}…</span>}
                 sub={`${c.beta_nines} nines after the decimal point`}
               />
-              <Stat label="Gap to light speed, 1 − v/c" value={formatNumber(c.one_minus_beta, { digits: 2 })} />
+              <Stat label={<>Gap to light speed, <span className="keep-case">1 − v/c</span></>} value={formatNumber(c.one_minus_beta, { digits: 2 })} />
             </div>
             <p className="callout">
               A clock moving this close to the speed of light would tick one second while about{' '}

@@ -1,0 +1,13 @@
+{
+  "note": "Constants for the GPS clock calculation. All values are taken from the cited source.",
+  "speed_of_light_m_s": 299792458,
+  "earth_gm_m3_s2": 3.986004418e14,
+  "geoid_potential_over_c2": -6.96927e-10,
+  "semi_major_axis_m": 2.6562e7,
+  "seconds_per_day": 86400,
+  "quoted_microseconds_per_day": {"gravity": 45.9, "speed": 7.2, "net": 38.6},
+  "source": {
+    "citation": "Ashby, N. (2003). Relativity in the Global Positioning System. Living Reviews in Relativity 6, 1.",
+    "url": "https://doi.org/10.12942/lrr-2003-1"
+  }
+}

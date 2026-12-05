@@ -1,31 +1,6 @@
 """API level checks: routing, validation, jobs and the SPA fallback."""
 
-import time
-
 import pytest
-
-from backend import create_app
-
-
-@pytest.fixture(scope="module")
-def client(tmp_path_factory):
-    dist = tmp_path_factory.mktemp("dist")
-    (dist / "index.html").write_text("<!doctype html><title>test</title>", encoding="utf-8")
-    (dist / "assets").mkdir()
-    (dist / "assets" / "app.js").write_text("console.log('x')", encoding="utf-8")
-    app = create_app(dist_dir=dist)
-    app.testing = True
-    return app.test_client()
-
-
-def wait_for_job(client, job_id, timeout=60.0):
-    deadline = time.time() + timeout
-    while time.time() < deadline:
-        state = client.get(f"/api/jobs/{job_id}").get_json()
-        if state["status"] in ("done", "error"):
-            return state
-        time.sleep(0.05)
-    raise AssertionError("job did not finish in time")
 
 
 def test_health(client):
