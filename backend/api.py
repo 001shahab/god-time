@@ -12,10 +12,10 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import (ark, bible_code, fine_tuning, game_theory, growth,
+from .models import (ark, bible_code, doomsday, fine_tuning, game_theory, growth,
                      lifespans, networks, numbers, prophecy, relativity,
                      time_mapping)
-from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
+from .validation import (ApiError, get_choice, get_float, get_int,
                          json_body)
 
 __all__ = ["api", "ApiError"]
@@ -484,5 +484,28 @@ def _ancestors_run(params: dict[str, Any], progress: Callable[[float], None]) ->
 JOB_HANDLERS["ancestors"] = (_ancestors_params, _ancestors_run)
 
 
-# -- more routes are added above this line, module by module --
-_UNUSED = (get_bool,)
+# ---------------------------------------------------------------------------
+# Module 12. The Doomsday Argument
+# ---------------------------------------------------------------------------
+
+@api.get("/doomsday/gott")
+def doomsday_gott():
+    a = request.args
+    t_past = get_float(a, "t_past", 200_000.0, 1e-6, 1e15)
+    confidence = get_float(a, "c", 0.95, 0.01, 0.999)
+    return jsonify(doomsday.gott(t_past, confidence))
+
+
+@api.get("/doomsday/coverage")
+def doomsday_coverage():
+    a = request.args
+    confidence = get_float(a, "c", 0.95, 0.01, 0.999)
+    window = get_float(a, "window", 1.0, 0.01, 1.0)
+    trials = get_int(a, "trials", 100_000, 1000, 500_000)
+    seed = get_int(a, "seed", doomsday.DEFAULT_SEED, 0, 2**31 - 1)
+    return jsonify(doomsday.coverage(confidence, window, trials, seed))
+
+
+@api.get("/doomsday/examples")
+def doomsday_examples():
+    return jsonify(doomsday.examples())

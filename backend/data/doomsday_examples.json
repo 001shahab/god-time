@@ -1,0 +1,29 @@
+{
+  "note": "Worked examples from Gott's 1993 paper. The past durations and the outcome are taken from the cited source.",
+  "examples": [
+    {
+      "id": "wall",
+      "name": "The Berlin Wall",
+      "t_past": 8,
+      "unit": "years",
+      "confidence": 0.5,
+      "detail": "Gott saw the Wall in 1969, when it was 8 years old.",
+      "outcome": "The Wall came down in 1989, 20 years later.",
+      "actual_future": 20
+    },
+    {
+      "id": "humans",
+      "name": "The human species",
+      "t_past": 200000,
+      "unit": "years",
+      "confidence": 0.95,
+      "detail": "Gott took the age of our species to be about 200,000 years.",
+      "outcome": null,
+      "actual_future": null
+    }
+  ],
+  "source": {
+    "citation": "Gott, J. R. (1993). Implications of the Copernican principle for our future prospects. Nature 363, 315-319.",
+    "url": "https://doi.org/10.1038/363315a0"
+  }
+}
