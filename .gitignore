@@ -5,6 +5,7 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+.env
 
 # Node (the built frontend in frontend/dist is committed on purpose)
 node_modules/
@@ -13,3 +14,6 @@ node_modules/
 *.pdf
 .DS_Store
 prophetic_timeline*.png
+
+# The private search index of the book, for the guide (see scripts/build_book_index.py)
+private/
