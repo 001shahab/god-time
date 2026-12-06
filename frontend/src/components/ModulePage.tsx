@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { MODULES, PARTS, findModule } from '../modules/registry';
 import { HonestyPanels, type Source } from './InfoPanel';
-import { LabelBadge } from './LabelBadge';
+import { LabelBadge, type Label } from './LabelBadge';
 
 interface ModulePageProps {
   slug: string;
@@ -85,13 +85,20 @@ interface SectionProps {
   controls?: ReactNode;
   children: ReactNode;
   id?: string;
+  /** A label for this section alone, for modules that mix labels. */
+  label?: Label;
 }
 
 /** One titled section of a module, with optional controls beside the content. */
-export function Section({ title, intro, controls, children, id }: SectionProps) {
+export function Section({ title, intro, controls, children, id, label }: SectionProps) {
   return (
     <section className="section" id={id}>
       <div className="section-head">
+        {label ? (
+          <div>
+            <LabelBadge label={label} />
+          </div>
+        ) : null}
         <h2>{title}</h2>
         {intro ? <p>{intro}</p> : null}
       </div>

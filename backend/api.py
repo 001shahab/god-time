@@ -13,7 +13,7 @@ from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
 from .models import (ark, bible_code, fine_tuning, game_theory, lifespans,
-                     numbers, prophecy, relativity, time_mapping)
+                     networks, numbers, prophecy, relativity, time_mapping)
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -403,6 +403,53 @@ def _forgiveness_run(params: dict[str, Any], progress: Callable[[float], None]) 
 
 
 JOB_HANDLERS["forgiveness"] = (_forgiveness_params, _forgiveness_run)
+
+
+# ---------------------------------------------------------------------------
+# Module 10. The Parables, Counted
+# ---------------------------------------------------------------------------
+
+@api.get("/parables/talents")
+def parables_talents():
+    a = request.args
+    rate = get_float(a, "rate", 0.1, 0.0, 1.0)
+    periods = get_int(a, "periods", 8, 1, 100)
+    return jsonify(networks.talents(rate, periods))
+
+
+def _network_params(body: Mapping[str, Any]) -> dict[str, Any]:
+    m = get_int(body, "m", 1, 1, 5)
+    return {
+        "nodes": get_int(body, "nodes", 100_000, max(100, m + 1), 100_000),
+        "m": m,
+        "seed": get_int(body, "seed", networks.DEFAULT_NETWORK_SEED, 0, 2**31 - 1),
+    }
+
+
+def _network_run(params: dict[str, Any], progress: Callable[[float], None]) -> Any:
+    progress(0.1)
+    return networks.network(params["nodes"], params["m"], params["seed"])
+
+
+JOB_HANDLERS["network"] = (_network_params, _network_run)
+
+
+@api.get("/parables/sheep")
+def parables_sheep():
+    a = request.args
+    flock = get_int(a, "flock", 100, 2, 10_000)
+    lost = get_int(a, "lost", 1, 0, flock)
+    return jsonify(networks.sheep(flock, lost))
+
+
+@api.get("/parables/mite")
+def parables_mite():
+    a = request.args
+    rich_wealth = get_float(a, "wealth", 100_000.0, 10.0, 1e9)
+    rich_gift = get_float(a, "gift", 1000.0, 1.0, 1e9)
+    if rich_gift > rich_wealth:
+        raise ApiError("'gift' must not be larger than 'wealth'.")
+    return jsonify(networks.mite(rich_gift=rich_gift, rich_wealth=rich_wealth))
 
 
 # -- more routes are added above this line, module by module --
