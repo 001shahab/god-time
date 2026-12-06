@@ -1,1 +1,0 @@
-import{j as o}from"./vendor-CdQydzjz.js";import{k as l,p as i}from"./index-DlsBHnMT.js";import{m as s}from"./ResultActions-ChJ_4iEz.js";function u({label:n,from:t,to:e,ms:r=6e3}){const a=()=>{t&&s(t,0),window.setTimeout(()=>s(e,i()?0:r),60)};return o.jsxs("button",{type:"button",className:"btn btn-small btn-play",onClick:a,children:[o.jsx(l,{}),n]})}export{u as P};
