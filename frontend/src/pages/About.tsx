@@ -121,6 +121,34 @@ export default function About() {
           </div>
         </section>
 
+        <section className="section" aria-labelledby="author-title">
+          <div className="author night">
+            <figure className="author-photo">
+              <img src="/static/img/shahab.jpg" alt="Prof. Shahab Anbarjafari at his desk" width={812} height={742} loading="lazy" />
+            </figure>
+            <div className="author-words">
+              <p className="author-eyebrow">About the author</p>
+              <h2 id="author-title">Prof. Shahab Anbarjafari</h2>
+              <p>
+                Prof. G. Anbarjafari (Shahab) is a professor of applied machine learning and an active
+                scientist, with more than 250 published papers and six books. He is the founder of 3S
+                Holding OÜ and a Visiting Professor at Estonian Business School, and he lives in
+                Estonia with his family.
+              </p>
+              <p>
+                He is also the author of <em>The Book of Shahab</em>, a spiritual and philosophical
+                work that asks one radical question: what if every great faith tradition has been
+                pointing at the same light from different windows? Drawing on the sacred texts of
+                Zoroastrianism, Judaism, Christianity, Islam, Buddhism, Hinduism and Sikhism, and
+                grounding each insight in modern science, it presents Shahabism, a universal spiritual
+                path built on good thoughts, good words and good deeds, and on the Four Circles of
+                Goodness: be good to yourself, your family, your community and your world.
+              </p>
+              <p className="author-line">The light is one. The windows are many.</p>
+            </div>
+          </div>
+        </section>
+
         <section className="section">
           <div className="section-head">
             <h2>How to cite</h2>
