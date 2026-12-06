@@ -1,0 +1,26 @@
+{
+  "note": "Distances used as landmarks for the paper-folding calculation. Values are taken from the cited sources.",
+  "paper_thickness_mm": 0.1,
+  "paper_note": "A typical sheet of office paper is about 0.1 mm thick. This is the round figure used in the book.",
+  "landmarks": [
+    {
+      "id": "moon",
+      "name": "The Moon",
+      "distance_km": 384400,
+      "detail": "Mean distance from the Earth (semi-major axis of the orbit).",
+      "source": {
+        "citation": "Williams, D. R. (2024). Moon Fact Sheet. NASA Goddard Space Flight Center.",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+      }
+    },
+    {
+      "id": "sun",
+      "name": "The Sun",
+      "distance_km": 149597870.7,
+      "detail": "One astronomical unit, a defined constant.",
+      "source": {
+        "citation": "International Astronomical Union (2012). Resolution B2 on the re-definition of the astronomical unit of length. XXVIII General Assembly, Beijing."
+      }
+    }
+  ]
+}

@@ -14,6 +14,7 @@ const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   'bible-code': lazy(() => import('./modules/bible-code')),
   forgiveness: lazy(() => import('./modules/forgiveness')),
   parables: lazy(() => import('./modules/parables')),
+  'mustard-seed': lazy(() => import('./modules/mustard-seed')),
   prophecy: lazy(() => import('./modules/prophecy')),
 };
 

@@ -12,8 +12,9 @@ from typing import Any, Callable, Mapping
 from flask import Blueprint, jsonify, request
 
 from .jobs import JobQueueFull, runner
-from .models import (ark, bible_code, fine_tuning, game_theory, lifespans,
-                     networks, numbers, prophecy, relativity, time_mapping)
+from .models import (ark, bible_code, fine_tuning, game_theory, growth,
+                     lifespans, networks, numbers, prophecy, relativity,
+                     time_mapping)
 from .validation import (ApiError, get_bool, get_choice, get_float, get_int,
                          json_body)
 
@@ -450,6 +451,37 @@ def parables_mite():
     if rich_gift > rich_wealth:
         raise ApiError("'gift' must not be larger than 'wealth'.")
     return jsonify(networks.mite(rich_gift=rich_gift, rich_wealth=rich_wealth))
+
+
+# ---------------------------------------------------------------------------
+# Module 11. The Mustard Seed
+# ---------------------------------------------------------------------------
+
+@api.get("/growth/curves")
+def growth_curves():
+    a = request.args
+    doubling = get_float(a, "td", 1.0, 0.1, 1000.0)
+    capacity = get_float(a, "K", 1e6, 10.0, 1e12)
+    return jsonify(growth.growth_curves(doubling, capacity))
+
+
+@api.get("/growth/folding")
+def growth_folding():
+    return jsonify(growth.folding(get_int(request.args, "k", 42, 0, 60)))
+
+
+def _ancestors_params(body: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "n": get_int(body, "n", 2000, 50, 20_000),
+        "seed": get_int(body, "seed", growth.DEFAULT_ANCESTOR_SEED, 0, 2**31 - 1),
+    }
+
+
+def _ancestors_run(params: dict[str, Any], progress: Callable[[float], None]) -> Any:
+    return growth.ancestors(params["n"], params["seed"], progress)
+
+
+JOB_HANDLERS["ancestors"] = (_ancestors_params, _ancestors_run)
 
 
 # -- more routes are added above this line, module by module --
