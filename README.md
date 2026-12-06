@@ -94,6 +94,83 @@ and port Render provides, for example:
 gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 16 --timeout 120 app:app
 ```
 
+## The living layer
+
+Every model page has the same helpers, so a reader with no mathematics can start
+at once:
+
+- **Play the idea.** A short tour of three steps. It moves the controls for you
+  and says in one sentence what you are seeing. You can pause it, skip it or
+  take over at any time.
+- **In one sentence, in a minute, for mathematicians.** The same idea at three
+  depths, with a picture from the book and the words of the page explained in
+  place.
+- **What just changed.** After you move a control, one line says what you set
+  and which results moved, from what to what.
+- **Pin results.** Keeps the current results beside the new ones, so you can
+  compare two settings.
+- **Things to touch.** Drag the Ark to heel it and let go. Play the week on the
+  two clocks. Watch belief flow from prior to posterior. See a hit light up on
+  the letter grid. Watch a village of strategies over the generations. Fold
+  paper up to the Moon. Drag yourself along a lifetime.
+
+Motion is switched off for readers who ask their system for reduced motion.
+
+## The guide
+
+The guide is optional. With it, every section, chart and big number has an
+"Explain" button, and the reader can ask a question about the page. Without it,
+the app works in full and the buttons are not shown.
+
+What it does:
+
+- It answers only about the page in front of the reader. It is given the
+  numbers and settings that are on screen, the page's own "Assumptions" and
+  "What this does not show", and, if an index is present, a few short passages
+  of the book for that model.
+- It is told never to say that the mathematics proves God, the Bible or atheism,
+  never to invent a number, to say so when it is unsure, and to quote Scripture
+  only from the King James text it was given.
+- Every answer is marked "AI explanation. Numbers come from the model above."
+- If the service is down, the reader sees the hand-written explanation instead.
+
+What leaves your server: the question, the text and numbers of the page, and up
+to three short passages of the book go to the OpenAI API. Nothing is stored by
+the app beyond a small cache in memory. The key never reaches the browser.
+
+Settings, all read from the environment (or from a `.env` file in this folder,
+which is not committed):
+
+| Variable | Meaning |
+| --- | --- |
+| `OPENAI_API_KEY` | Turns the guide on. Without it the guide is off. |
+| `GUIDE_MODEL` | The model to use. Default `gpt-5.6-luna`. |
+| `GUIDE_PER_MINUTE` | Questions allowed per visitor per minute. Default 12. |
+| `GUIDE_PER_DAY` | Questions allowed per visitor per day. Default 150. |
+| `GUIDE_DAILY_CAP` | Questions allowed in total per day. Default 4000. |
+| `GUIDE_DISABLED` | Set to `1` to switch the guide off. |
+| `GUIDE_BOOK_INDEX` | Path of the book index, if it is not in a default place. |
+
+### The book index
+
+The guide can point to the right page of the book. For that it needs a search
+index made from the PDF of the book. The PDF and the index are private. Both are
+kept out of this repository (`*.pdf` and `private/` are ignored by git).
+
+```bash
+pip install pypdf
+python scripts/build_book_index.py path/to/the-book.pdf
+```
+
+This writes `private/book_index.json`. Add `--gzip` for a smaller file. `pypdf`
+is needed only for this script, so it is not in `requirements.txt`. The search
+itself is plain Python and needs no network.
+
+On Render, set `OPENAI_API_KEY` as an environment variable and upload the index
+as a secret file named `book_index.json` or `book_index.json.gz`. Render places
+secret files in `/etc/secrets`, where the app looks for it. Without the index
+the guide still works, from the page alone.
+
 ## How to run the tests
 
 ```bash
@@ -102,7 +179,8 @@ pytest
 ```
 
 The tests check every expected value given in the book, the input checks of
-every API route, and the house style (no em dashes or en dashes in the app, the
+every API route, the rules and limits of the guide (without any network call),
+and the house style (no em dashes or en dashes in the app, the
 backend or this file).
 
 For the frontend:
@@ -136,15 +214,18 @@ god-time/
     __init__.py          create_app() factory
     api.py               all routes, under /api
     jobs.py              small in-process runner for long simulations
+    guide/               the guide: rules, limits, cache, book search
     validation.py        input checks shared by the routes
     models/              one file of pure functions per model
     data/                cited source values, with citations
     data/texts/          public-domain texts for the Bible Code Test
   scripts/
     fetch_texts.py       downloads and cleans those texts
+    build_book_index.py  builds the private search index of the book
   frontend/              Vite, React 18, TypeScript, Recharts
     src/
       components/        shared parts: label badge, panels, sliders, chart card
+      experience/        the living layer: tour, change line, pins, guide panel
       hooks/             URL state, API calls, jobs
       modules/           one folder per model
       pages/             home and about

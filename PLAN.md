@@ -121,3 +121,22 @@ was changed silently.
 20. Old uncommitted work. The working tree held uncommitted changes to the old app
     (an end-times section). The specification describes the committed version, so those
     changes were not carried over. They were saved with `git stash` and not deleted.
+21. The guide. Answers are written by a language model (`gpt-5.6-luna` by default) from
+    the numbers on the page, the page's own assumptions and limits, and short passages
+    of the book. The guide is told to paraphrase the book and never to quote more than
+    one sentence of it. Every answer carries the line "AI explanation. Numbers come
+    from the model above." The book and its index are not in the repository.
+22. The living layer, hand-written text. The "in one sentence", "in a minute" and "for
+    mathematicians" texts, the "picture from the book" cards, the word lists and the
+    tour sentences in `frontend/src/experience/story.ts` are paraphrases written for
+    the app. They are not quotations from the book and await the author's review.
+23. Compare mode. It is built as "Pin results": the pinned value is shown beside the
+    new one. It is not a split screen with two sets of controls.
+24. Motion that is a sketch. When the Ark is let go, the speed at which it returns is
+    drawn in proportion to the righting arm. It is not a simulation of roll in waves,
+    and the page says so. Numbers that run to a new value pass through values in
+    between for under half a second. Those in-between values are not model results.
+25. The village in the forgiveness model. Each of 200 dots stands for an equal share of
+    the population in the replicator model. Shares are rounded to whole dots by the
+    largest remainder method, so a strategy with a small share can still show one dot.
+    The dots are not simulated agents.
