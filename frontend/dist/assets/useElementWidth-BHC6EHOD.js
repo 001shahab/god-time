@@ -1,0 +1,1 @@
+import{r as t}from"./vendor-CdQydzjz.js";function f(){const r=t.useRef(null),[s,n]=t.useState(0);return t.useEffect(()=>{const e=r.current;if(!e)return;n(e.clientWidth);const o=new ResizeObserver(c=>{for(const i of c)n(Math.round(i.contentRect.width))});return o.observe(e),()=>o.disconnect()},[]),[r,s]}export{f as u};
