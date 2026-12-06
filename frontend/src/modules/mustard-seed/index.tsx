@@ -383,27 +383,30 @@ export default function MustardSeedPage() {
               }
               actions={<ResultActions rows={a.sweep} filename="common-ancestors-by-size.csv" params={params} />}
             >
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={sweep} margin={{ top: 8, right: 16, bottom: 18, left: 0 }}>
-                  <CartesianGrid stroke={CHART.grid} vertical={false} />
-                  <XAxis
-                    dataKey="x"
-                    type="number"
-                    scale="log"
-                    domain={[100, Math.max(200, a.n)]}
-                    ticks={[100, 1000, 10000].filter((value) => value <= a.n)}
-                    tick={CHART.tick}
-                    tickFormatter={(value: number) => formatInt(value)}
-                    label={{ value: 'People per generation', position: 'insideBottom', offset: -10, fontSize: 12, fill: CHART.ink }}
-                  />
-                  <YAxis type="number" domain={[0, 'auto']} tick={CHART.tick} width={36} allowDecimals={false} />
-                  <Tooltip {...TOOLTIP} formatter={(value: number, name: string) => [plain(value), name]} labelFormatter={(value: number) => `${formatInt(value)} people`} />
-                  <Line dataKey="chang_T" name="Limit: log₂ n" stroke={CHART.navy} strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
-                  <Line dataKey="chang_U" name={`Limit: ${formatFixed(a.chang.u_limit, 2)} log₂ n`} stroke={CHART.teal} strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
-                  <Scatter dataKey="T" name="First ancestor of everyone" fill={CHART.navy} isAnimationActive={false} />
-                  <Scatter dataKey="U" name="All share the same ancestors" fill={CHART.teal} isAnimationActive={false} />
-                </ComposedChart>
-              </ResponsiveContainer>
+              {/* Screen readers get the summary below and the CSV instead of the drawing. */}
+              <div className="chart-quiet" aria-hidden="true">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart data={sweep} margin={{ top: 8, right: 16, bottom: 18, left: 0 }}>
+                    <CartesianGrid stroke={CHART.grid} vertical={false} />
+                    <XAxis
+                      dataKey="x"
+                      type="number"
+                      scale="log"
+                      domain={[100, Math.max(200, a.n)]}
+                      ticks={[100, 1000, 10000].filter((value) => value <= a.n)}
+                      tick={CHART.tick}
+                      tickFormatter={(value: number) => formatInt(value)}
+                      label={{ value: 'People per generation', position: 'insideBottom', offset: -10, fontSize: 12, fill: CHART.ink }}
+                    />
+                    <YAxis type="number" domain={[0, 'auto']} tick={CHART.tick} width={36} allowDecimals={false} />
+                    <Tooltip {...TOOLTIP} formatter={(value: number, name: string) => [plain(value), name]} labelFormatter={(value: number) => `${formatInt(value)} people`} />
+                    <Line dataKey="chang_T" name="Limit: log₂ n" stroke={CHART.navy} strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
+                    <Line dataKey="chang_U" name={`Limit: ${formatFixed(a.chang.u_limit, 2)} log₂ n`} stroke={CHART.teal} strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
+                    <Scatter dataKey="T" name="First ancestor of everyone" fill={CHART.navy} isAnimationActive={false} />
+                    <Scatter dataKey="U" name="All share the same ancestors" fill={CHART.teal} isAnimationActive={false} />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
             </ChartCard>
             <ul className="key">
               <li style={{ color: CHART.navy }}>

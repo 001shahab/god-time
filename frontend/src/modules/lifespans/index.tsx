@@ -201,67 +201,70 @@ export default function Lifespans() {
                 />
               }
             >
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={rows} margin={{ top: 22, right: 34, bottom: 18, left: 4 }}>
-                  <CartesianGrid stroke={CHART.grid} vertical={false} />
-                  <XAxis
-                    dataKey="generation"
-                    type="number"
-                    domain={[-10.6, 15.6]}
-                    ticks={[-10, -5, 0, 5, 10, 15]}
-                    tick={CHART.tick}
-                    label={{ value: 'Generation (0 is Shem)', position: 'insideBottom', offset: -10, fontSize: 12, fill: CHART.ink }}
-                  />
-                  <YAxis
-                    type="number"
-                    domain={[0, 1000]}
-                    ticks={[0, 200, 400, 600, 800, 1000]}
-                    allowDataOverflow
-                    tick={CHART.tick}
-                    width={52}
-                    tickFormatter={(value: number) => formatInt(value)}
-                    label={{ value: 'Years', angle: -90, position: 'insideLeft', offset: 12, fontSize: 12, fill: CHART.ink }}
-                  />
-                  <Tooltip
-                    cursor={{ stroke: CHART.grid }}
-                    content={({ label, payload }) => (
-                      <PersonTooltip people={d.people} label={Number(label)} row={payload?.[0]?.payload as Row | undefined} />
-                    )}
-                  />
-                  <ReferenceLine x={-0.5} stroke={CHART.grey} strokeDasharray="2 4" label={{ value: 'The flood', position: 'top', fontSize: 11, fill: CHART.ink }} />
-                  {d.reference_lines.map((line) => (
-                    <ReferenceLine
-                      key={line.years}
-                      y={line.years}
-                      stroke={CHART.amber}
-                      strokeDasharray="5 4"
-                      label={{ value: String(line.years), position: 'right', fontSize: 11, fill: CHART.amber }}
+              {/* Screen readers get the summary below and the CSV instead of the drawing. */}
+              <div className="chart-quiet" aria-hidden="true">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart data={rows} margin={{ top: 22, right: 34, bottom: 18, left: 4 }}>
+                    <CartesianGrid stroke={CHART.grid} vertical={false} />
+                    <XAxis
+                      dataKey="generation"
+                      type="number"
+                      domain={[-10.6, 15.6]}
+                      ticks={[-10, -5, 0, 5, 10, 15]}
+                      tick={CHART.tick}
+                      label={{ value: 'Generation (0 is Shem)', position: 'insideBottom', offset: -10, fontSize: 12, fill: CHART.ink }}
                     />
-                  ))}
-                  {fit === 'B' && p.band ? (
-                    <Area dataKey="band" stroke="none" fill={CHART.navy} fillOpacity={0.12} isAnimationActive={false} connectNulls={false} />
-                  ) : null}
-                  {fit !== 'A' ? (
-                    <Line dataKey="plateau" stroke={CHART.navy} strokeWidth={3} dot={false} isAnimationActive={false} />
-                  ) : null}
-                  {fit === 'A' ? (
-                    <Line dataKey="straight" stroke={CHART.grey} strokeWidth={2} strokeDasharray="6 4" dot={false} isAnimationActive={false} />
-                  ) : null}
-                  <Line
-                    dataKey="curve"
-                    type={fit === 'C' ? 'stepAfter' : 'monotone'}
-                    stroke={CHART.navy}
-                    strokeWidth={3}
-                    dot={false}
-                    isAnimationActive={false}
-                  />
-                  {fit === 'B' && fixed ? (
-                    <Line dataKey="fixed" stroke={CHART.teal} strokeWidth={2.5} strokeDasharray="7 4" dot={false} isAnimationActive={false} />
-                  ) : null}
-                  <Scatter data={included} dataKey="age" fill={CHART.navy} stroke="#fff" strokeWidth={1.5} isAnimationActive={false} />
-                  <Scatter data={excluded} dataKey="age" fill="#fff" stroke={CHART.grey} strokeWidth={2} isAnimationActive={false} />
-                </ComposedChart>
-              </ResponsiveContainer>
+                    <YAxis
+                      type="number"
+                      domain={[0, 1000]}
+                      ticks={[0, 200, 400, 600, 800, 1000]}
+                      allowDataOverflow
+                      tick={CHART.tick}
+                      width={52}
+                      tickFormatter={(value: number) => formatInt(value)}
+                      label={{ value: 'Years', angle: -90, position: 'insideLeft', offset: 12, fontSize: 12, fill: CHART.ink }}
+                    />
+                    <Tooltip
+                      cursor={{ stroke: CHART.grid }}
+                      content={({ label, payload }) => (
+                        <PersonTooltip people={d.people} label={Number(label)} row={payload?.[0]?.payload as Row | undefined} />
+                      )}
+                    />
+                    <ReferenceLine x={-0.5} stroke={CHART.grey} strokeDasharray="2 4" label={{ value: 'The flood', position: 'top', fontSize: 11, fill: CHART.ink }} />
+                    {d.reference_lines.map((line) => (
+                      <ReferenceLine
+                        key={line.years}
+                        y={line.years}
+                        stroke={CHART.amber}
+                        strokeDasharray="5 4"
+                        label={{ value: String(line.years), position: 'right', fontSize: 11, fill: CHART.amber }}
+                      />
+                    ))}
+                    {fit === 'B' && p.band ? (
+                      <Area dataKey="band" stroke="none" fill={CHART.navy} fillOpacity={0.12} isAnimationActive={false} connectNulls={false} />
+                    ) : null}
+                    {fit !== 'A' ? (
+                      <Line dataKey="plateau" stroke={CHART.navy} strokeWidth={3} dot={false} isAnimationActive={false} />
+                    ) : null}
+                    {fit === 'A' ? (
+                      <Line dataKey="straight" stroke={CHART.grey} strokeWidth={2} strokeDasharray="6 4" dot={false} isAnimationActive={false} />
+                    ) : null}
+                    <Line
+                      dataKey="curve"
+                      type={fit === 'C' ? 'stepAfter' : 'monotone'}
+                      stroke={CHART.navy}
+                      strokeWidth={3}
+                      dot={false}
+                      isAnimationActive={false}
+                    />
+                    {fit === 'B' && fixed ? (
+                      <Line dataKey="fixed" stroke={CHART.teal} strokeWidth={2.5} strokeDasharray="7 4" dot={false} isAnimationActive={false} />
+                    ) : null}
+                    <Scatter data={included} dataKey="age" fill={CHART.navy} stroke="#fff" strokeWidth={1.5} isAnimationActive={false} />
+                    <Scatter data={excluded} dataKey="age" fill="#fff" stroke={CHART.grey} strokeWidth={2} isAnimationActive={false} />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
             </ChartCard>
             <ul className="key">
               <li style={{ color: CHART.navy }}>

@@ -48,8 +48,9 @@ const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(l
 function heatColour(value: number | null, max: number): { background: string; color: string } {
   if (value === null || value <= 0) return { background: '#fbeaea', color: '#9b1c1c' };
   const share = Math.min(1, value / max);
-  const light = 94 - share * 62;
-  return { background: `hsl(219 45% ${light}%)`, color: light < 60 ? '#ffffff' : '#111827' };
+  // The scale stops at a mid blue so that dark text stays easy to read on every cell.
+  const light = 94 - share * 32;
+  return { background: `hsl(219 45% ${light}%)`, color: '#111827' };
 }
 
 export default function Ark() {

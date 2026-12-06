@@ -32,8 +32,14 @@
   font-size: var(--text-sm);
 }
 
-.players li.off {
-  opacity: 0.45;
+.players li.off strong,
+.players li.off span {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.players li.off i {
+  opacity: 0.3;
 }
 
 .payoff-table {

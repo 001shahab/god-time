@@ -277,39 +277,42 @@ export default function ParablesPage() {
               }
               actions={<ResultActions rows={net.distribution} filename="matthew-effect-degrees.csv" params={params} />}
             >
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={net.distribution} margin={{ top: 8, right: 16, bottom: 18, left: 4 }}>
-                  <CartesianGrid stroke={CHART.grid} />
-                  <XAxis
-                    dataKey="k"
-                    type="number"
-                    scale="log"
-                    domain={[net.m, kMax]}
-                    ticks={[net.m, ...powerTicks(net.m + 1, kMax)]}
-                    tick={CHART.tick}
-                    tickFormatter={(value: number) => formatInt(value)}
-                    label={{ value: 'Links per node', position: 'insideBottom', offset: -10, fontSize: 12, fill: CHART.ink }}
-                  />
-                  <YAxis
-                    type="number"
-                    scale="log"
-                    domain={[yLo, 1]}
-                    ticks={powerTicks(yLo, 1)}
-                    allowDataOverflow
-                    tick={CHART.tick}
-                    width={52}
-                    tickFormatter={(value: number) => formatPowerOfTen(Math.log10(value), 1)}
-                  />
-                  <Tooltip
-                    {...TOOLTIP}
-                    formatter={(value: number, name: string) => [formatNumber(value, { digits: 3 }), name]}
-                    labelFormatter={(value: number) => `${formatInt(value)} links`}
-                  />
-                  <Line dataKey="theory" name="Theory" stroke={CHART.grey} strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
-                  <Line dataKey="fit" name="Fitted power law" stroke={CHART.amber} strokeWidth={2.5} dot={false} isAnimationActive={false} connectNulls={false} />
-                  <Scatter dataKey="share" name="Share of nodes" fill={CHART.navy} isAnimationActive={false} shape={<circle r={2.6} />} />
-                </ComposedChart>
-              </ResponsiveContainer>
+              {/* Screen readers get the summary below and the CSV instead of the drawing. */}
+              <div className="chart-quiet" aria-hidden="true">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart data={net.distribution} margin={{ top: 8, right: 16, bottom: 18, left: 4 }}>
+                    <CartesianGrid stroke={CHART.grid} />
+                    <XAxis
+                      dataKey="k"
+                      type="number"
+                      scale="log"
+                      domain={[net.m, kMax]}
+                      ticks={[net.m, ...powerTicks(net.m + 1, kMax)]}
+                      tick={CHART.tick}
+                      tickFormatter={(value: number) => formatInt(value)}
+                      label={{ value: 'Links per node', position: 'insideBottom', offset: -10, fontSize: 12, fill: CHART.ink }}
+                    />
+                    <YAxis
+                      type="number"
+                      scale="log"
+                      domain={[yLo, 1]}
+                      ticks={powerTicks(yLo, 1)}
+                      allowDataOverflow
+                      tick={CHART.tick}
+                      width={52}
+                      tickFormatter={(value: number) => formatPowerOfTen(Math.log10(value), 1)}
+                    />
+                    <Tooltip
+                      {...TOOLTIP}
+                      formatter={(value: number, name: string) => [formatNumber(value, { digits: 3 }), name]}
+                      labelFormatter={(value: number) => `${formatInt(value)} links`}
+                    />
+                    <Line dataKey="theory" name="Theory" stroke={CHART.grey} strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
+                    <Line dataKey="fit" name="Fitted power law" stroke={CHART.amber} strokeWidth={2.5} dot={false} isAnimationActive={false} connectNulls={false} />
+                    <Scatter dataKey="share" name="Share of nodes" fill={CHART.navy} isAnimationActive={false} shape={<circle r={2.6} />} />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
             </ChartCard>
             <ul className="key">
               <li style={{ color: CHART.navy }}>
