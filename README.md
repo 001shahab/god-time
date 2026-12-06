@@ -245,7 +245,8 @@ god-time/
   more than a moment run as jobs: `POST /api/jobs/<module>` returns a job id,
   and `GET /api/jobs/<job_id>` returns the status, the progress and the result.
 - **Frontend.** React with hand-written CSS. No UI framework. Each model is
-  loaded on first visit. The layout works from 360 px wide.
+  loaded on first visit. Formulas under "For mathematicians" are typeset with
+  KaTeX, which is fetched only when a reader opens that tab. The layout works from 360 px wide.
 
 ## Sources
 

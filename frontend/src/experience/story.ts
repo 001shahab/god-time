@@ -23,6 +23,7 @@ export interface Beat {
 export interface Story {
   sentence: string;
   minute: string;
+  /** Text with formulas in TeX: $...$ in the line, $$...$$ on a line of their own. */
   maths: string;
   /** A picture retold from the book, with the heading it sits under there. */
   picture: { heading: string; text: string };
@@ -37,7 +38,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Physics has known for more than a century that two perfect clocks can disagree. Each one measures time along its own path. This model treats the six days of Genesis and the measured age of the universe as two readings of one history. It then asks what rule would turn one into the other. The author’s rule is simple: each day covers twice as much cosmic time as the day before. The page lets you test that rule against dated events, and it shows where the rule strains.',
     maths:
-      'With cosmic age A, six days and a ratio r between one day and the next, day one lasts T0 = A (r - 1) / (r^6 - 1) and day k lasts T0 r^(k - 1). Divine time t_G maps to cosmic time t_S = T0 (r^t_G - 1) / (r - 1). The author’s model sets r = 2. The single Lorentz factor is the ratio of A to six days.',
+      "With cosmic age $A$, six days and a ratio $r$ between one day and the next, day one lasts $$T_0 = \\frac{A\\,(r - 1)}{r^6 - 1}$$ and day $k$ lasts $T_0\\,r^{k-1}$. Divine time $t_G$ maps to cosmic time $$t_S = T_0\\,\\frac{r^{t_G} - 1}{r - 1}.$$ The author’s model sets $r = 2$. The single Lorentz factor is the ratio of $A$ to six days.",
     picture: {
       heading: 'Why the days are not equal',
       text: 'The book compares the days to octaves on a piano. Each octave is the same width under your fingers, yet the pitch doubles every time. Equal steps on one scale are doublings on the other.',
@@ -54,7 +55,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Time is what a clock measures, and clocks that travel differently do not stay together. A twin who flies away and back at high speed comes home younger. Nothing is broken. Each clock is right about its own path. This model reads the verse about a thousand years and one day as a ratio between two clocks, and works out the speed that would give that ratio. It also shows the same effect at work in the satellites that guide your phone. The verse is not physics. The shape of the idea is shared.',
     maths:
-      'For a speed v, with beta = v / c, the Lorentz factor is gamma = 1 / sqrt(1 - beta^2). A twin who stays at home for T years meets a traveller who has aged T / gamma. The verse, read as a ratio, asks for gamma equal to the number of days in a thousand years.',
+      "For a speed $v$, with $\\beta = v / c$, the Lorentz factor is $$\\gamma = \\frac{1}{\\sqrt{1 - \\beta^2}}.$$ A twin who stays at home for $T$ years meets a traveller who has aged $T / \\gamma$. The verse, read as a ratio, asks for $\\gamma$ equal to the number of days in a thousand years.",
     picture: {
       heading: 'The light clock',
       text: 'The book builds a clock from two mirrors and a pulse of light. On a fast train the light must travel a longer, slanted path, so each tick takes longer when it is seen from the platform.',
@@ -71,7 +72,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Genesis gives an age at death for each man from Adam to Moses. Before the flood the ages stay high. After it they fall, fast at first and then slowly, like a cup of tea cooling toward the temperature of the room. The model fits that curve and asks where it levels off. Genesis 6:3 names 120 years, so the page sets the fitted floor beside it, with its uncertainty. It also shows a rival description, a staircase, so that you can compare the two.',
     maths:
-      'The main fit is a plateau before the flood, then L(g) = L_inf + A exp(-k g) from Shem (g = 0) to Moses. Fits are by least squares. They are compared by R squared, by RMSE and by AIC = n ln(RSS / n) + 2k, where k is the number of fitted parameters.',
+      "The main fit is a plateau before the flood, then $$L(g) = L_\\infty + A\\,e^{-k g}$$ from Shem ($g = 0$) to Moses. Fits are by least squares. They are compared by $R^2$, by RMSE and by $$\\mathrm{AIC} = n \\ln\\frac{\\mathrm{RSS}}{n} + 2p,$$ where $p$ is the number of fitted parameters.",
     picture: {
       heading: 'A cooling cup of tea',
       text: 'The book’s picture is a cup of tea left on a table. Each minute it loses the same fraction of the gap between itself and the room. That one rule gives the whole curve.',
@@ -89,7 +90,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Genesis gives three numbers for the Ark: its length, its breadth and its height. That is enough to ask an engineer’s question. Would a box of that shape stay upright in the water? Two points decide it: where the weight sits, and where the water pushes back. The page computes both, tilts the hull to any angle, and shows how hard the water pushes it back. It also compares the Ark with other shapes. Only stability is modelled. Strength, waves and the flood itself are not.',
     maths:
-      'For a box hull of breadth B and draft T: KB = T / 2, BM = B^2 / (12 T), KM = KB + BM and GM = KM - KG. A positive GM means the hull rights itself from small angles. At large angles the righting arm GZ is found from the exact shape of the part of the section that is under water.',
+      "For a box hull of breadth $B$ and draft $T$: $$\\mathit{KB} = \\frac{T}{2}, \\qquad \\mathit{BM} = \\frac{B^2}{12\\,T},$$ $$\\mathit{KM} = \\mathit{KB} + \\mathit{BM}, \\qquad \\mathit{GM} = \\mathit{KM} - \\mathit{KG}.$$ A positive $\\mathit{GM}$ means the hull rights itself from small angles. At large angles the righting arm $\\mathit{GZ}$ is found from the exact shape of the part of the section that is under water.",
     picture: {
       heading: 'Why things float upright',
       text: 'The book starts with a plank in a bath. Laid flat, it floats calmly. Stood on its edge, it flops over. Both obey Archimedes. The difference is where the weight and the push of the water meet.',
@@ -107,7 +108,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Physics has a handful of constants that, changed a little, would leave a universe without stars or chemistry. People explain this in three ways: luck, a designer, or a vast number of universes. Bayes’ rule is a fair referee. It asks how likely the evidence is under each idea, and how plausible each idea was to begin with. The page lets you set both. It also shows a trap. Saying that some universe has life and saying that this universe has life lead to different answers.',
     maths:
-      'With priors P(C), P(D), P(M) and a life-permitting fraction f: P(E | C) = f, P(E | D) is an input, and P(E | M) = 1 - (1 - f)^N for the wording "some universe has life", or f for "this universe has life". The posterior of each idea is its prior times its likelihood, divided by the sum over all three.',
+      "With priors $P(C)$, $P(D)$, $P(M)$ and a life-permitting fraction $f$: $P(E \\mid C) = f$, $P(E \\mid D)$ is an input, and $$P(E \\mid M) = 1 - (1 - f)^N$$ for the wording \"some universe has life\", or $f$ for \"this universe has life\". The posterior of each idea is its prior times its likelihood, divided by the sum over all three: $$P(H_i \\mid E) = \\frac{P(H_i)\\,P(E \\mid H_i)}{\\sum_j P(H_j)\\,P(E \\mid H_j)}.$$",
     picture: {
       heading: 'Turning the dials',
       text: 'The book pictures the universe as a machine with a panel of dials, one for each constant. Turn one dial a little, leave the rest alone, and ask what would change.',
@@ -125,7 +126,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'John 21 counts 153 fish, and 153 has charming properties. It is tempting to see a message. The honest step is to ask how many other numbers would have looked just as special. The page tests any number against a fixed list of properties, then counts how common such numbers are. It adds two classic lessons: how few people it takes for two to share a birthday, and how often a very rare event should happen to each of us. Numbers carry meaning in the text of the Bible. This model is a warning against reading in more.',
     maths:
-      'The n-th triangular number is n (n + 1) / 2. The chance that at least two of k people share a birthday is 1 minus the product of (365 - i) / 365 for i from 0 to k - 1. A rare event with chance p, given N independent chances, happens at least once with probability 1 - (1 - p)^N.',
+      "The $n$-th triangular number is $$T_n = \\frac{n\\,(n + 1)}{2}.$$ The chance that at least two of $k$ people share a birthday is $$1 - \\prod_{i=0}^{k-1} \\frac{365 - i}{365}.$$ A rare event with chance $p$, given $N$ independent chances, happens at least once with probability $1 - (1 - p)^N$.",
     picture: {
       heading: 'The curious case of 153',
       text: 'The book lays 153 coins out as a triangle, with one at the top and seventeen in the bottom row. Then it asks the sobering question: how cheap are such properties?',
@@ -142,7 +143,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'A prediction that comes true is evidence. How much evidence depends on two questions. How likely was the match if the prediction was truly foreseen? And how likely was it anyway? The ratio of the two is the weight of the evidence. The page lets you set those numbers for each passage and watch your belief move. It then shows two ways in which popular arguments go wrong: treating linked events as unrelated, and forgetting how many passages were searched for a match. All the numbers are yours to set. None of them is measured.',
     maths:
-      'In odds form: posterior odds = prior odds x likelihood ratio, with LR = P(E | H) / P(E | not H). The weight of evidence is 10 log10(LR) decibans, and weights from independent evidence add. For k events with pairwise correlation rho, the effective number of independent events is k / (1 + (k - 1) rho).',
+      "In odds form: $$\\text{posterior odds} = \\text{prior odds} \\times \\mathrm{LR},$$ $$\\mathrm{LR} = \\frac{P(E \\mid H)}{P(E \\mid \\lnot H)}.$$ The weight of evidence is $10 \\log_{10} \\mathrm{LR}$ decibans, and weights from independent evidence add. For $k$ events with pairwise correlation $\\rho$, the effective number of independent events is $$k_{\\text{eff}} = \\frac{k}{1 + (k - 1)\\,\\rho}.$$",
     picture: {
       heading: 'The detective’s notebook',
       text: 'The book pictures a detective with a notebook. She begins with a first estimate for each suspect. Each clue is weighed by asking how expected it would be if that suspect were guilty, and how expected if not.',
@@ -160,7 +161,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Write a book as one long string of letters. Pick a start and a step, and read every letter at that step. Sometimes a word appears. In the 1990s it was claimed that Genesis hides meaningful words in this way. The claim can be tested, which is to its credit. The page searches the same words in three texts of the same length: Genesis, a novel, and Genesis with its letters shuffled. It also computes how many hits chance alone predicts. When there are millions of places to look, finding a word is expected.',
     maths:
-      'An equidistant letter sequence is a word read at positions s, s + d, s + 2d and so on. The number of hits expected by chance is the sum over skips d of (the number of start positions) x (the product of the frequencies of the letters of the word), counted once for each reading direction.',
+      "An equidistant letter sequence is a word read at positions $s,\\ s + d,\\ s + 2d$ and so on. The number of hits expected by chance is $$\\sum_{d} N_d \\prod_{j=1}^{m} f_j,$$ where $N_d$ is the number of start positions for skip $d$ and $f_j$ is the frequency of the $j$-th of the $m$ letters of the word. It is counted once for each reading direction.",
     picture: {
       heading: 'The Texas sharpshooter',
       text: 'The book tells of a man who fires at the side of a barn, then paints a target around the holes. He looks like a perfect shot. Choosing what to look for after you have looked is the same trick.',
@@ -178,7 +179,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Two players meet again and again. Each time, each can cooperate or cheat. Cheating pays today and poisons tomorrow. In a world with no mistakes, strict repayment works well. Real life has noise: a message misread, a promise broken by accident. Then strict players fall into endless feuds, and a player who forgives some slights can break the cycle. The page runs the tournament, lets the winners multiply, and shows who is left. It also shows the limit: forgiving everything invites abuse.',
     maths:
-      'Payoffs per round are T > R > P > S with 2R > T + S. Each intended move is flipped with probability epsilon. Generous tit for tat forgives a defection with probability q = min(1 - (T - R) / (R - S), (R - P) / (T - P)). Population shares follow the replicator rule x_i(t + 1) = x_i(t) (M x)_i / (x’ M x).',
+      "Payoffs per round are $T > R > P > S$ with $2R > T + S$. Each intended move is flipped with probability $\\varepsilon$. Generous tit for tat forgives a defection with probability $$q = \\min\\!\\left(1 - \\frac{T - R}{R - S},\\ \\frac{R - P}{T - P}\\right).$$ Population shares follow the replicator rule $$x_i(t + 1) = x_i(t)\\,\\frac{(M x)_i}{x^{\\mathsf{T}} M x}.$$",
     picture: {
       heading: 'The trouble with noise',
       text: 'The book’s example is a friend who forgets your birthday because their child was ill. If each of you repays the slight, the feud never ends. Someone has to let one go.',
@@ -196,7 +197,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'Four stories, four small pieces of arithmetic. The servants with five talents and with two both doubled them: different amounts, the same rate. The words "unto every one that hath shall be given" name a pattern found in real networks, where the well connected attract more connections. One lost sheep in a hundred sounds small until small losses repeat. And the two coins of the widow are tiny as an amount and everything as a share. The page computes each one. The models describe the arithmetic of the stories. They do not rank the people in them.',
     maths:
-      'Compound growth: x (1 + r)^n. Preferential attachment: each new node links to m existing nodes with probability proportional to their degree, which gives a limiting share of nodes with degree k of 2m (m + 1) / (k (k + 1)(k + 2)). Inequality is measured by the Gini coefficient. Relative giving is the gift divided by the wealth of the giver.',
+      "Compound growth: $x\\,(1 + r)^n$. Preferential attachment: each new node links to $m$ existing nodes with probability proportional to their degree, which gives a limiting share of nodes with degree $k$ of $$\\frac{2m\\,(m + 1)}{k\\,(k + 1)(k + 2)}.$$ Inequality is measured by the Gini coefficient. Relative giving is the gift divided by the wealth of the giver.",
     picture: {
       heading: 'One in a hundred',
       text: 'The book pictures a bucket that loses one per cent of what is left each day. After a week it still looks full. Keep going and it is half empty. Small losses repeat.',
@@ -214,7 +215,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'A mustard seed, a pinch of leaven, descendants like the stars: Scripture often speaks of small beginnings. The mathematics of doubling explains the surprise. Fold a sheet of paper a few dozen times and the stack would reach the Moon. Yet dough stops rising when the food runs out, so real growth bends into an S-shaped curve. Run doubling backwards through parents and grandparents, and family trees must overlap, which means that all of us share ancestors surprisingly recently. Shared ancestors are not the same as shared genes, and the page says so.',
     maths:
-      'Exponential growth: N(t) = N0 2^(t / Td). Logistic growth (Verhulst): N(t) = K / (1 + (K / N0 - 1) exp(-r t)), which levels off at the carrying capacity K. A sheet of thickness h folded k times is h 2^k thick. Going back k generations there are 2^k slots for ancestors, so in a finite population they must repeat.',
+      "Exponential growth: $$N(t) = N_0\\,2^{\\,t / T_d}.$$ Logistic growth (Verhulst): $$N(t) = \\frac{K}{1 + \\left(\\frac{K}{N_0} - 1\\right) e^{-r t}},$$ which levels off at the carrying capacity $K$. A sheet of thickness $h$ folded $k$ times is $h\\,2^k$ thick. Going back $k$ generations there are $2^k$ slots for ancestors, so in a finite population they must repeat.",
     picture: {
       heading: 'The leaven and the bowl',
       text: 'The book follows the yeast in the dough. At first little seems to happen. Then it rises all at once. Then it stops, because the bowl and the flour are finite.',
@@ -232,7 +233,7 @@ export const STORIES: Record<string, Story> = {
     minute:
       'You are probably not seeing anything at its very beginning or at its very end. From that one modest idea the astrophysicist Richard Gott drew a rule: a thing that has lasted a certain time will probably last between a fraction and a multiple of that time again. The page computes the range for anything you enter, and then checks the rule by simulation. It works when you truly arrive at a random moment. It fails when you do not. Applied to the human race it is called the Doomsday argument, and it is disputed. The page sets out the main objections.',
     maths:
-      'If the fraction r of the lifetime that has already passed is uniform on (0, 1), then with confidence c it lies between (1 - c) / 2 and (1 + c) / 2. That gives t_past (1 - c) / (1 + c) < t_future < t_past (1 + c) / (1 - c).',
+      "If the fraction $r$ of the lifetime that has already passed is uniform on $(0, 1)$, then with confidence $c$ it lies between $\\frac{1 - c}{2}$ and $\\frac{1 + c}{2}$. That gives $$t_{\\text{past}}\\,\\frac{1 - c}{1 + c} \\;<\\; t_{\\text{future}} \\;<\\; t_{\\text{past}}\\,\\frac{1 + c}{1 - c}.$$",
     picture: {
       heading: 'Counting ourselves: the Doomsday argument',
       text: 'The book’s picture is two urns, one holding a few numbered balls and one holding very many. You draw a ball with a low number. Which urn did it more likely come from?',

@@ -94,11 +94,35 @@
   border-radius: var(--radius-sm);
   background: var(--navy-faint);
   border-left: 3px solid var(--navy);
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-size: var(--text-base);
+  line-height: 1.8;
   color: var(--ink);
-  overflow-wrap: anywhere;
+  max-width: 68ch;
+}
+
+@media (max-width: 520px) {
+  .idea-maths p {
+    padding: var(--s-4);
+  }
+}
+
+.idea-maths .idea-wait {
+  min-height: 9rem;
+}
+
+.idea-maths .katex {
+  font-size: 1.12em;
+}
+
+.idea-maths .katex-display {
+  margin: 0.75em 0;
+  padding-block: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.idea-maths .katex-display > .katex {
+  font-size: 1.22em;
 }
 
 .idea-start {

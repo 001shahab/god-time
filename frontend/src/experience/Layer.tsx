@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { PauseIcon, PlayIcon } from '../components/Icons';
 import { moveControls } from '../hooks/useUrlState';
 import { prefersStill, useExperience, useSlice } from './Experience';
 import { Spark } from './ExplainButton';
 import { STORIES } from './story';
+
+// The typesetter is loaded only when a reader opens "For mathematicians".
+const Maths = lazy(() => import('./Maths'));
 
 const TOAST_MS = 9000;
 const GLIDE_MS = 1500;
@@ -290,7 +293,13 @@ export function IdeaCard({ slug }: { slug: string }) {
           ))}
         </div>
         <div className={`idea-text idea-${depth}`} role="tabpanel" id="idea-panel" aria-labelledby={`idea-tab-${depth}`} key={depth}>
-          <p>{story[depth]}</p>
+          {depth === 'maths' ? (
+            <Suspense fallback={<p className="idea-wait" />}>
+              <Maths text={story.maths} />
+            </Suspense>
+          ) : (
+            <p>{story[depth]}</p>
+          )}
         </div>
         <div className="idea-start">
           {hasTour ? (

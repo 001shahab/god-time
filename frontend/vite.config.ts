@@ -26,6 +26,8 @@ export default defineConfig({
             if (/recharts|d3-|victory-vendor|decimal\.js|internmap|lodash/.test(id)) {
               return 'charts';
             }
+            // The formula typesetter is fetched only when a reader asks for the mathematics.
+            if (id.includes('katex')) return 'typeset';
             return 'vendor';
           }
           return undefined;
