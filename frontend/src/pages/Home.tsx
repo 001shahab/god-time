@@ -1,11 +1,14 @@
+import { useEffect, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Arrow } from '../components/Icons';
+import { Arrow, HandIcon, PlayIcon } from '../components/Icons';
 import { LABEL_MEANING, LabelBadge, type Label } from '../components/LabelBadge';
 import { Reveal } from '../components/Reveal';
 import { Spotlight } from '../components/Spotlight';
 import { Starfield } from '../components/Starfield';
 import { Vignette } from '../components/Vignette';
+import { Spark } from '../experience/ExplainButton';
+import { loadStatus } from '../experience/store';
 import { MODULES, PARTS } from '../modules/registry';
 
 const LABELS: Label[] = ['Model', 'Structure', 'Analogy'];
@@ -24,7 +27,40 @@ function countLabel(count: number): string {
   return count === 1 ? '1 experience' : `${count} experiences`;
 }
 
+const WAYS = [
+  {
+    icon: <PlayIcon />,
+    title: 'Play the idea',
+    text: 'A short guided tour moves the controls for you and says, in one sentence each time, what you are seeing.',
+    guide: false,
+  },
+  {
+    icon: <HandIcon />,
+    title: 'Touch it',
+    text: 'Tilt the Ark. Fold paper to the Moon. Watch a village change over the generations. A line tells you what your change did.',
+    guide: false,
+  },
+  {
+    icon: <Spark size={18} />,
+    title: 'Ask the guide',
+    text: 'Press Explain on any section, chart or number. The answer is written by an AI from what is on the page, and is always marked as such.',
+    guide: true,
+  },
+];
+
 export default function Home() {
+  // The third card is shown only where the guide can answer.
+  const [guide, setGuide] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void loadStatus().then((status) => {
+      if (live) setGuide(status.available);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
   return (
     <div className="home night">
       <section className="hero">
@@ -171,6 +207,24 @@ export default function Home() {
           </section>
         );
       })}
+
+      <section className="container ways" aria-labelledby="ways-title">
+        <Reveal className="labels-head">
+          <h2 id="ways-title">Every page is alive</h2>
+          <p>You do not need any mathematics to begin. Each experience meets you where you are.</p>
+        </Reveal>
+        <div className="label-guide">
+          {WAYS.filter((way) => !way.guide || guide).map((way, index) => (
+            <Reveal key={way.title} order={index}>
+              <div className="label-card way-card">
+                <span className="way-icon">{way.icon}</span>
+                <h3>{way.title}</h3>
+                <p>{way.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
       <section className="container labels" aria-labelledby="labels-title">
         <Reveal className="labels-head">

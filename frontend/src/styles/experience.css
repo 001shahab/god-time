@@ -1090,3 +1090,49 @@
   color: var(--navy);
   text-wrap: balance;
 }
+
+/* ---------- Charts move like instruments ---------- */
+
+/* Bars stretch and curves bend to their new shape where the browser can
+   animate a path. Elsewhere they change at once, as before. */
+.recharts-bar-rectangle path,
+.recharts-line-curve,
+.recharts-area-area,
+.recharts-area-curve {
+  transition: d 0.4s var(--ease);
+}
+
+/* A button that plays one move of the controls. */
+.btn-play {
+  border-color: var(--navy);
+  color: var(--navy);
+  padding-left: 12px;
+}
+
+.btn-play:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* Home: what every page can do. */
+.ways {
+  padding-block: clamp(56px, 9vw, 112px) 0;
+}
+
+.way-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 400;
+  color: var(--on-night);
+}
+
+.way-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(242, 197, 116, 0.14);
+  color: var(--gold);
+}

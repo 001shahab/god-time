@@ -37,3 +37,18 @@ export function PlayIcon() {
     </svg>
   );
 }
+
+export function HandIcon() {
+  return (
+    <svg className="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path
+        d="M6.5 8.5V3.6a1.2 1.2 0 0 1 2.4 0v4m0-.4V2.9a1.2 1.2 0 0 1 2.4 0v4.7m0-3a1.2 1.2 0 0 1 2.4 0v6.2c0 3-1.9 5-4.8 5-2.2 0-3.4-.9-4.5-2.7L2.6 10a1.2 1.2 0 0 1 2-1.3l1.9 2.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
