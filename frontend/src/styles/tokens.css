@@ -1,25 +1,55 @@
-/* Design tokens. One calm palette, one type family, one spacing scale. */
+/* Design tokens. A night sky for the dark bands, a calm light page for the work. */
+
+/* The display face. Instrument Serif, SIL Open Font License (see assets/fonts/OFL.txt). */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+}
+
 :root {
-  /* Colour */
+  /* Colour: the light page */
   --navy: #1f3864;
   --navy-strong: #162a4d;
-  --navy-soft: #e9edf5;
-  --navy-faint: #f4f6fa;
+  --navy-soft: #e6ebf5;
+  --navy-faint: #f1f4fa;
   --teal: #0f766e;
   --teal-soft: #e3f2f0;
   --amber: #b45309;
   --amber-soft: #fdf3e1;
-  --ink: #111827;
-  --ink-2: #374151;
-  --ink-3: #5b6472;
-  --line: #e4e7ec;
-  --line-strong: #cfd4dc;
-  --panel: #f5f6f8;
-  --bg: #ffffff;
+  --ink: #0f1629;
+  --ink-2: #384155;
+  --ink-3: #596275;
+  --line: #e2e6ee;
+  --line-strong: #cbd1de;
+  --panel: #f2f4f8;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
   --good: #166534;
   --good-soft: #e7f4ec;
   --bad: #9b1c1c;
   --bad-soft: #fbeaea;
+
+  /* Colour: the night bands */
+  --night-0: #04060f;
+  --night-1: #090f24;
+  --night-2: #101a3c;
+  --night-line: rgba(201, 214, 242, 0.16);
+  --on-night: #f5f7fd;
+  --on-night-2: #b8c3dd;
+  --gold: #f2c574;
+  --gold-strong: #e2aa4c;
+  --ice: #c9d6f2;
 
   /* The six creation days, a single ramp from pale to navy */
   --day-1: #dde5f3;
@@ -30,14 +60,16 @@
   --day-6: #1f3864;
 
   /* Type */
-  --font: Arial, Helvetica, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
+  --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
-  --text-3xl: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
+  --text-3xl: clamp(2.5rem, 1.5rem + 4.4vw, 4.5rem);
 
   /* Space */
   --s-1: 4px;
@@ -49,12 +81,18 @@
   --s-7: 48px;
   --s-8: 72px;
 
-  /* Shape */
-  --radius: 16px;
+  /* Shape and depth */
+  --radius: 18px;
   --radius-sm: 10px;
   --radius-pill: 999px;
-  --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 22, 41, 0.04), 0 2px 8px rgba(15, 22, 41, 0.04);
+  --shadow: 0 1px 2px rgba(15, 22, 41, 0.05), 0 12px 32px rgba(15, 22, 41, 0.08);
+  --shadow-lg: 0 2px 4px rgba(15, 22, 41, 0.06), 0 24px 60px rgba(15, 22, 41, 0.16);
   --focus: 0 0 0 3px #ffffff, 0 0 0 6px #1f3864;
-  --container: 1120px;
-  --header-h: 60px;
+  --focus-night: 0 0 0 3px #04060f, 0 0 0 6px #f2c574;
+  --container: 1160px;
+  --header-h: 64px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }

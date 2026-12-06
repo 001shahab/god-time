@@ -1,0 +1,383 @@
+/* The small moving pictures, one per model. Drawn in light lines for dark tiles. */
+
+.vignette {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.vignette .l,
+.vignette .s,
+.vignette .g {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vignette .l {
+  stroke: rgba(214, 224, 247, 0.78);
+  stroke-width: 1.6;
+}
+
+.vignette .s {
+  stroke: rgba(201, 214, 242, 0.3);
+  stroke-width: 1.2;
+}
+
+.vignette .g {
+  stroke: var(--gold);
+  stroke-width: 2.2;
+}
+
+.vignette .g.band {
+  stroke-width: 7;
+  stroke-linecap: butt;
+}
+
+.vignette .f {
+  fill: rgba(222, 231, 250, 0.9);
+}
+
+.vignette .ff {
+  fill: rgba(201, 214, 242, 0.09);
+}
+
+.vignette .gf {
+  fill: var(--gold);
+}
+
+.vignette .dashed {
+  stroke-dasharray: 3 6;
+}
+
+/* Motion stops while a picture is off screen. */
+.vignette:not([data-live='true']) * {
+  animation-play-state: paused !important;
+}
+
+/* Shared: a line that draws itself, a dot that pops in. Both rest in the finished state. */
+.vignette .v-draw {
+  stroke-dasharray: 1;
+  animation: v-draw 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes v-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  22%,
+  86% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.vignette .v-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-pop 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes v-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  12%,
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Six days: the same moment on two clocks. */
+.vignette .v-days-top {
+  animation: v-days-top 7s linear infinite;
+}
+
+.vignette .v-days-bottom {
+  animation: v-days-bottom 7s linear infinite;
+}
+
+@keyframes v-days-top {
+  0%,
+  6% {
+    transform: translateX(0);
+  }
+  94%,
+  100% {
+    transform: translateX(180px);
+  }
+}
+
+@keyframes v-days-bottom {
+  0%,
+  6% {
+    transform: translateX(0);
+  }
+  20.67% {
+    transform: translateX(2.86px);
+  }
+  35.33% {
+    transform: translateX(8.57px);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+  64.67% {
+    transform: translateX(42.86px);
+  }
+  79.33% {
+    transform: translateX(88.57px);
+  }
+  94%,
+  100% {
+    transform: translateX(180px);
+  }
+}
+
+/* A thousand years: one clock runs, the other barely moves. */
+.vignette .v-ticks {
+  stroke-width: 5;
+  stroke-dasharray: 1.2 15.03;
+  stroke-linecap: butt;
+}
+
+.vignette .v-hand-fast {
+  transform-origin: 74px 75px;
+  animation: v-turn 4s linear infinite;
+}
+
+.vignette .v-hand-slow {
+  transform-origin: 166px 75px;
+  animation: v-turn 48s linear infinite;
+}
+
+@keyframes v-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The Ark: a hull that rocks and rights itself. */
+.vignette .v-rock {
+  transform-origin: 120px 92px;
+  animation: v-rock 5s ease-in-out infinite alternate;
+}
+
+@keyframes v-rock {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+.vignette .v-wave {
+  animation: v-wave 2.6s linear infinite;
+}
+
+.vignette .v-wave.slow {
+  animation-duration: 4.4s;
+}
+
+@keyframes v-wave {
+  to {
+    transform: translateX(40px);
+  }
+}
+
+/* Fine-tuning: a needle that sweeps past a narrow band. */
+.vignette .v-gauge {
+  stroke-width: 6;
+  stroke-dasharray: 1.2 10.58;
+  stroke-linecap: butt;
+}
+
+.vignette .v-needle {
+  transform-origin: 120px 112px;
+  animation: v-needle 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes v-needle {
+  from {
+    transform: rotate(-62deg);
+  }
+  to {
+    transform: rotate(62deg);
+  }
+}
+
+/* Prophecy: a balance. */
+.vignette .v-scale {
+  transform-origin: 120px 42px;
+  animation: v-scale 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes v-scale {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* Bible code: letters at equal steps light up. */
+.vignette .v-letter {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  text-anchor: middle;
+  fill: rgba(201, 214, 242, 0.42);
+}
+
+.vignette .v-letter.hit {
+  fill: var(--gold);
+  font-weight: 700;
+  animation: v-letter 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes v-letter {
+  0%,
+  100% {
+    fill: rgba(201, 214, 242, 0.42);
+  }
+  12%,
+  70% {
+    fill: #f2c574;
+  }
+}
+
+/* Forgiveness: two who draw together. */
+.vignette .v-meet-left {
+  animation: v-meet-left 4.5s ease-in-out infinite alternate;
+}
+
+.vignette .v-meet-right {
+  animation: v-meet-right 4.5s ease-in-out infinite alternate;
+}
+
+.vignette .v-glow {
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-glow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes v-meet-left {
+  from {
+    transform: translateX(-16px);
+  }
+  to {
+    transform: translateX(16px);
+  }
+}
+
+@keyframes v-meet-right {
+  from {
+    transform: translateX(16px);
+  }
+  to {
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes v-glow {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+/* The parables: a hub that keeps gaining links. */
+.vignette .v-hub {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-hub 7s ease-in-out infinite;
+}
+
+@keyframes v-hub {
+  0% {
+    transform: scale(0.6);
+  }
+  50%,
+  86% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(0.6);
+  }
+}
+
+/* Doomsday: we know the start and the present. The end could be anywhere. */
+.vignette .v-now {
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-now 2.4s ease-out infinite;
+}
+
+@keyframes v-now {
+  from {
+    opacity: 0.5;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.vignette .v-end {
+  animation: v-end 5s ease-in-out infinite alternate;
+}
+
+@keyframes v-end {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(84px);
+  }
+}
+
+.vignette .v-mark {
+  font-family: var(--font-display);
+  font-size: 22px;
+  text-anchor: middle;
+  fill: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vignette * {
+    animation: none !important;
+  }
+}

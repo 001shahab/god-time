@@ -1,5 +1,5 @@
 {
-  "note": "Illustrative inputs for Chapter 17. They are not measurements. The author can edit this file: change a probability, add a passage, or rename one. P(E|H) is the probability of the match if the prophecy is genuine. P(E|not H) is the probability of the match by other means, such as chance, vague wording or later editing.",
+  "note": "Illustrative inputs that follow the book. They are not measurements. The author can edit this file: change a probability, add a passage, or rename one. P(E|H) is the probability of the match if the prophecy is genuine. P(E|not H) is the probability of the match by other means, such as chance, vague wording or later editing.",
   "default_prior": 0.5,
   "presets": [
     {

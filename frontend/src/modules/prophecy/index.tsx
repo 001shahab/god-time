@@ -86,7 +86,7 @@ export default function Prophecy() {
         'H is the claim that the passages are genuine foreknowledge. The alternative covers everything else: chance, vague wording, later editing, selective reading.',
         'For each passage you judge two numbers: how likely the match is if H is true, and how likely if it is not. These are judgements. Nobody can measure them.',
         'Adding the weights treats the passages as independent pieces of evidence. If they are not, the total is too large.',
-        'All preset numbers are illustrative. They live in an editable file and were chosen to match the worked example in Chapter 17.',
+        'All preset numbers are illustrative. They live in an editable file and were chosen to match the worked example in the book.',
       ]}
       limits={[
         'It does not show that any prophecy is genuine, or that none is. The answer follows from the two numbers you put in for each passage, and people disagree about them for serious reasons.',

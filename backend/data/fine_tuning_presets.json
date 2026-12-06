@@ -1,5 +1,5 @@
 {
-  "note": "The three readers of Chapter 14. All numbers are illustrative. They are not measurements.",
+  "note": "The three readers described in the book. All numbers are illustrative. They are not measurements.",
   "defaults": {"log10_f": -10, "log10_n": 100},
   "presets": [
     {

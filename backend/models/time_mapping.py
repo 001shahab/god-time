@@ -9,7 +9,7 @@ With cosmic age A, n = 6 days and a ratio r between one day and the next:
     t_G(t_S)    = log(t_S (r - 1) / T0 + 1) / log r  the inverse
     day k lasts   T0 r^(k - 1)
 
-With r = 2 this is the published model: T0 = A / 63 and t_S = T0 (2^t_G - 1).
+With r = 2 this is the author's model: T0 = A / 63 and t_S = T0 (2^t_G - 1).
 
 Time units: cosmic time in billions of years (Gyr). One year is 365.25 days.
 """

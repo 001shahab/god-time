@@ -445,7 +445,7 @@ export default function ForgivenessPage() {
         )}
       </Section>
 
-      <Section title="Honest limits" intro="The title of the chapter is a fair summary, with two cautions.">
+      <Section title="Honest limits" intro="The title of this page is a fair summary, with two cautions.">
         <div className="grid-2">
           <div className="card stack">
             <h3 className="card-title">Forgiveness wins slowly</h3>

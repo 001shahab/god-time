@@ -152,14 +152,30 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def build_flask_app():
+    """Create the Flask app that serves the API and the built frontend."""
+    from backend import create_app
+    return create_app(dist_dir=DIST)
+
+
+# Gunicorn looks for this name: `gunicorn app:app` (see Procfile).
+# The committed frontend/dist is served. Building happens only via `python app.py`.
+try:
+    app = build_flask_app()
+except ImportError:
+    app = None
+
+
 def main(argv: list[str] | None = None) -> None:
     """Build if needed, then serve the app."""
     args = parse_args(argv)
-    try:
-        from backend import create_app
-    except ImportError as error:
-        sys.exit(f"Missing Python package ({error.name}). Run:\n\n"
-                 "    pip install -r requirements.txt\n")
+    global app
+    if app is None:
+        try:
+            app = build_flask_app()
+        except ImportError as error:
+            sys.exit(f"Missing Python package ({error.name}). Run:\n\n"
+                     "    pip install -r requirements.txt\n")
 
     display_host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
     api_url = f"http://{display_host}:{args.port}"
@@ -180,7 +196,6 @@ def main(argv: list[str] | None = None) -> None:
         print(f"\n  The Mathematics of God: Interactive Models\n  Open {app_url}")
         print("  Press Ctrl+C to stop.\n", flush=True)
 
-    app = create_app(dist_dir=DIST)
     if not args.no_browser:
         open_browser_later(app_url)
     try:

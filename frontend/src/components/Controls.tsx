@@ -107,7 +107,10 @@ export function Stat({ label, value, sub, big }: StatProps) {
   return (
     <div className="stat">
       <span className="stat-label">{label}</span>
-      <span className={`stat-value${big ? ' big' : ''}`}>{value}</span>
+      {/* A changed number is a new element, so it gets a brief highlight. */}
+      <span key={typeof value === 'string' || typeof value === 'number' ? value : undefined} className={`stat-value${big ? ' big' : ''}`}>
+        {value}
+      </span>
       {sub ? <span className="stat-sub">{sub}</span> : null}
     </div>
   );

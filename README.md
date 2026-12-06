@@ -7,9 +7,8 @@ Prof. Gholamreza (Shahab) Anbarjafari, 3S Holding OÜ.
 
 ## What this is
 
-Twelve interactive models, one for each chapter of the book that has mathematics
-you can try for yourself. Move a slider, watch a chart change, read in plain words
-what the result means and what it does not mean.
+Six parts. Twelve interactive experiences. Move a slider, watch a chart change,
+and read in plain words what the result means and what it does not mean.
 
 The app is written for everyone: readers of the book, students, clergy, sceptics
 and mathematicians. It does not try to prove God, the Bible or atheism. It shows
@@ -18,9 +17,20 @@ what each piece of mathematics says, under which assumptions, and where it stops
 Results depend on stated assumptions. Every page lists them. Change the
 assumptions and the results change.
 
+## The six parts
+
+| Part | Title | What you can explore |
+| --- | --- | --- |
+| I | Time and Creation | Six days and cosmic time, moving clocks, the ages in Genesis |
+| II | Infinity, Unity and the Nature of God | Ideas best met in the book (no interactive page) |
+| III | Light, Order and the Structure of the World | The Ark's stability, fine-tuning and Bayes |
+| IV | Numbers, Prophecy and the Limits of Knowing | Special numbers, prophecy as evidence, the Bible code test |
+| V | Human Choice, Ethics and the Parables | Forgiveness in games, the talents and the widow's mite |
+| VI | Growth, Life and the End of All Things | Doubling, common ancestors, how long things last |
+
 ## The label system
 
-Every model carries a label that says how strong a claim it makes.
+Every experience carries a label that says how strong a claim it makes.
 
 | Label | Meaning |
 | --- | --- |
@@ -28,7 +38,7 @@ Every model carries a label that says how strong a claim it makes.
 | **Structure** | A precise mathematical structure that matches the shape of a passage or doctrine. It proves nothing about it. |
 | **Analogy** | An illuminating picture only. |
 
-Every model also has three panels that you can open:
+Every page also has three panels you can open:
 
 - **Assumptions**: what the model takes for granted.
 - **What this does not show**: the limits of the model.
@@ -74,10 +84,20 @@ This starts the Flask API on port 5002 and the Vite dev server on port 5173,
 with live reload and a proxy for `/api`. Open the Vite address that is printed.
 Ctrl+C stops both.
 
+### Deploy on Render
+
+`requirements.txt` is the only Python dependency file. Use the `Procfile` as the
+start command (`gunicorn` with one worker and many threads). Bind to the host
+and port Render provides, for example:
+
+```bash
+gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 16 --timeout 120 app:app
+```
+
 ## How to run the tests
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 pytest
 ```
 
@@ -90,26 +110,9 @@ For the frontend:
 ```bash
 cd frontend
 npm ci
-npm run build    # type check and production build
-npm run lint     # ESLint
+npm run build
+npm run lint
 ```
-
-## The models
-
-| Chapter | Model | Label | What you can do |
-| --- | --- | --- | --- |
-| 1 | Six Days and Thirteen Billion Years | Model | Map six creation days onto 13.8 billion years, and see where dated events land. |
-| 2 | A Thousand Years as One Day | Structure | Twin paradox calculator, spacetime diagram, GPS clock offsets. |
-| 5 | The Lifespans of the Patriarchs | Model | Fit decay curves to the ages in Genesis, with honest limits. |
-| 13 | The Ark | Model | Hull stability from exact cross-section geometry. The flood itself is not modelled. |
-| 14 | Fine-Tuning and Bayes | Model | Three hypotheses, your priors, and how the wording of the evidence decides the result. |
-| 16 | The Numbers of Scripture | Structure | What is special about 153 and 666, and how many numbers are special. |
-| 17 | Prophecy and Probability | Model | Bayes in odds form, weight of evidence, independence, many passages. |
-| 18 | The Bible Code Test | Model | Search for hidden words in Genesis, in Moby-Dick and in shuffled Genesis. |
-| 22 | Forgiveness Wins | Model | A tournament of strategies in the repeated prisoner's dilemma, with mistakes. |
-| 23 | The Parables, Counted | Model and Structure | The talents, the Matthew effect, the lost sheep, the widow's mite. |
-| 25 | The Mustard Seed | Model | Exponential and logistic growth, paper folding, common ancestors. |
-| 26 | The Doomsday Argument | Structure | Gott's delta-t argument, a check by simulation, and the main criticisms. |
 
 ## Reproducibility
 
@@ -126,9 +129,9 @@ npm run lint     # ESLint
 ```
 god-time/
   app.py                 single entry point
-  requirements.txt       flask, numpy, scipy
-  requirements-dev.txt   pytest
+  requirements.txt       flask, numpy, scipy, gunicorn, pytest
   PLAN.md                the build plan and the list of open questions
+  Procfile               start command for hosted deploy
   backend/
     __init__.py          create_app() factory
     api.py               all routes, under /api
@@ -145,7 +148,7 @@ god-time/
       hooks/             URL state, API calls, jobs
       modules/           one folder per model
       pages/             home and about
-      styles/            tokens.css and global.css
+      styles/            tokens, global styles, shell and vignettes
       utils/             number formatting and CSV
     dist/                the built app, committed so that Node.js is optional
   tests/                 pytest suites, one per model
@@ -165,34 +168,9 @@ god-time/
 
 ## Sources
 
-Each model lists its own sources on its page. The main ones:
-
-- Ashby, N. (2003). Relativity in the Global Positioning System. Living Reviews in Relativity 6, 1.
-- Axelrod, R. and Hamilton, W. D. (1981). The evolution of cooperation. Science 211, 1390-1396.
-- Axelrod, R. (1984). The Evolution of Cooperation. Basic Books.
-- Barabási, A.-L. and Albert, R. (1999). Emergence of scaling in random networks. Science 286, 509-512.
-- Chang, J. T. (1999). Recent common ancestors of all present-day individuals. Advances in Applied Probability 31, 1002-1026.
-- Clauset, A., Shalizi, C. R. and Newman, M. E. J. (2009). Power-law distributions in empirical data. SIAM Review 51, 661-703.
-- Dalrymple, G. B. (2001). The age of the Earth in the twentieth century: a problem (mostly) solved. Geological Society of London Special Publications 190, 205-221.
-- Diaconis, P. and Mosteller, F. (1989). Methods for studying coincidences. Journal of the American Statistical Association 84, 853-861.
-- Gott, J. R. (1993). Implications of the Copernican principle for our future prospects. Nature 363, 315-319.
-- Hong, S. W. and others (1994). Safety investigation of Noah's Ark in a seaway. CEN Technical Journal 8(1), 26-36.
-- Hublin, J.-J. and others (2017). New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens. Nature 546, 289-292.
-- McKay, B., Bar-Natan, D., Bar-Hillel, M. and Kalai, G. (1999). Solving the Bible Code puzzle. Statistical Science 14(2), 150-173.
-- Merton, R. K. (1968). The Matthew effect in science. Science 159, 56-63.
-- Nowak, M. A. and Sigmund, K. (1992). Tit for tat in heterogeneous populations. Nature 355, 250-253.
-- Planck Collaboration (2020). Planck 2018 results. VI. Cosmological parameters. Astronomy and Astrophysics 641, A6.
-- Rohde, D. L. T., Olson, S. and Chang, J. T. (2004). Modelling the recent common ancestry of all living humans. Nature 431, 562-566.
-- Schroeder, G. L. (1997). The Science of God: The Convergence of Scientific and Biblical Wisdom. New York: Free Press.
-- Witztum, D., Rips, E. and Rosenberg, Y. (1994). Equidistant letter sequences in the Book of Genesis. Statistical Science 9(3), 429-438.
-
-Scripture is quoted from the King James Version. The texts of Genesis and
-Moby-Dick come from Project Gutenberg and are in the public domain. See
-`backend/data/texts/SOURCES.md`.
-
-The paper behind Chapter 1: Anbarjafari, G. (S.). Six Days and Thirteen Billion
-Years: A Lorentz-Invariant Reconciliation of Biblical and Cosmological Time.
-https://philarchive.org/rec/ANBSDA
+Each model lists its own sources on its page. Scripture is quoted from the King
+James Version. The texts of Genesis and Moby-Dick come from Project Gutenberg
+and are in the public domain. See `backend/data/texts/SOURCES.md`.
 
 ## How to cite
 

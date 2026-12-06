@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { Loader } from './components/Loader';
+import { PageHero } from './components/PageHero';
 import Home from './pages/Home';
 
 // Each module is its own chunk, loaded on first visit.
@@ -23,18 +24,15 @@ const About = lazy(() => import('./pages/About'));
 
 function NotFound() {
   return (
-    <div className="page container">
-      <div className="page-head">
-        <p className="eyebrow">Page not found</p>
-        <h1>Nothing here.</h1>
-        <p className="lede">The address may be mistyped, or the page may have moved.</p>
-        <div>
-          <Link className="btn btn-primary" to="/">
+    <article className="page">
+      <PageHero title="Nothing here." lede="The address may be mistyped, or the page may have moved.">
+        <div className="hero-actions">
+          <Link className="btn btn-gold" to="/">
             See all models
           </Link>
         </div>
-      </div>
-    </div>
+      </PageHero>
+    </article>
   );
 }
 

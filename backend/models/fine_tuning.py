@@ -119,7 +119,7 @@ def posterior(prior_c: float, prior_d: float, prior_m: float, log10_f: float,
 
 @lru_cache(maxsize=1)
 def load_presets() -> dict[str, Any]:
-    """Read the three readers of Chapter 14."""
+    """Read the three preset readers."""
     with open(DATA_DIR / "fine_tuning_presets.json", encoding="utf-8") as handle:
         return json.load(handle)
 

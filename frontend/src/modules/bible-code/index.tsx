@@ -47,7 +47,7 @@ const SOURCES: Source[] = [
   {
     citation: 'Melville, H. (1851). Moby-Dick; or, The Whale. Project Gutenberg eBook 2701.',
     url: 'https://www.gutenberg.org/ebooks/2701',
-    note: 'Public domain. Cleaned to letters only, from Chapter 1. The first 151,837 letters are used.',
+    note: 'Public domain. Cleaned to letters only, from the start of the novel. The first 151,837 letters are used.',
   },
 ];
 

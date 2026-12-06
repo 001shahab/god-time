@@ -42,12 +42,6 @@ import './six-days.css';
 
 const DEFAULTS = { A: 13.8, r: 2, dir: 'd', x: 3, scale: 'linear', compare: false };
 
-const PAPER: Source = {
-  citation:
-    'Anbarjafari, G. Six Days and Thirteen Billion Years: A Lorentz-Invariant Reconciliation of Biblical and Cosmological Time.',
-  url: 'https://philarchive.org/rec/ANBSDA',
-};
-
 const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, value));
 
 const STATUS_CLASS: Record<EventRow['status'], string> = {
@@ -100,7 +94,6 @@ export default function SixDays() {
   const inLastDay = events?.filter((event) => event.model_day === 6) ?? [];
 
   const sources: Source[] = [
-    PAPER,
     ...(events ?? []).map((event) => event.source),
     ...(mapping.data ? [mapping.data.schroeder.source] : []),
   ].filter((source, index, all) => all.findIndex((s) => s.citation === source.citation) === index);
@@ -117,13 +110,13 @@ export default function SixDays() {
       assumptions={[
         'The six days follow one another and do not overlap.',
         'The end of day 6 is set to the present age of the universe, A. The default is 13.8 billion years. The Planck 2018 result is 13.797, plus or minus 0.023.',
-        'Each day lasts r times as long, in cosmic time, as the day before. The published model uses r = 2. This doubling rule is a choice. Physics does not require it.',
+        "Each day lasts r times as long, in cosmic time, as the day before. The author's model uses r = 2. This doubling rule is a choice. Physics does not require it.",
         'One year is 365.25 days.',
         'The "divine frame" is pictured as a clock moving very close to the speed of light. This is a modelling picture, not a statement about the nature of God.',
         'Events are placed by their measured dates. Which Genesis day speaks of the same kind of thing is a reading of the text.',
       ]}
       limits={[
-        'It does not prove that Genesis is a scientific account, and it does not prove the opposite. The paper itself calls the mapping a model, not a proof.',
+        'It does not prove that Genesis is a scientific account, and it does not prove the opposite. The mapping is a model, not a proof.',
         'The mapping is fixed by two end points only: the beginning and now. It is not fitted to the events. With r = 2 most dated events fall in day 6, not in the Genesis day that mentions them.',
         'It does not remove differences of order. In Genesis, plants (day 3) come before the Sun (day 4).',
         'Another rule for the day lengths gives another mapping. Schroeder’s model, shown below, runs the opposite way.',
@@ -160,11 +153,11 @@ export default function SixDays() {
             <Stat label="Number of days" value="6" sub="Fixed by Genesis 1" />
             {r !== 2 ? (
               <p className="callout warn">
-                Exploring a variation. The author's published model uses r = 2.
+                Exploring a variation. The author’s model uses r = 2.
               </p>
             ) : null}
             <button type="button" className="btn" onClick={reset}>
-              Reset to the published model
+              Reset to the author’s model
             </button>
           </>
         }
@@ -377,7 +370,7 @@ export default function SixDays() {
         <p className="note">
           The formula: t<sub>S</sub> = T₀ (r<sup>t</sup> − 1) / (r − 1), with T₀ = A (r − 1) / (r⁶ − 1).
           Here t is divine time in days and t<sub>S</sub> is cosmic time. With r = 2 this is the
-          published form, t<sub>S</sub> = T₀ (2<sup>t</sup> − 1).
+          author's form, t<sub>S</sub> = T₀ (2<sup>t</sup> − 1).
         </p>
       </Section>
 
@@ -545,10 +538,10 @@ export default function SixDays() {
               />
             </div>
             <p className="prose">
-              The published paper pairs the Sun and the solar system with day 4. By its own dates
+              Genesis places the Sun on day 4. By the measured dates
               the Sun forms about {formatNumber((events.find((e) => e.id === 'sun')?.cosmic_gyr ?? 0), { digits: 3 })}{' '}
-              billion years after the Big Bang, which is inside day 6. The book's Chapter 1 says so
-              plainly, and so does this table. Try other values of r to see how the fit changes. No
+              billion years after the Big Bang, which is inside day 6. This table says so
+              plainly. Try other values of r to see how the fit changes. No
               value puts every event in its Genesis day.
             </p>
           </>
