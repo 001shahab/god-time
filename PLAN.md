@@ -67,24 +67,57 @@ was changed silently.
    believer and 0.3, 0.2, 0.25 for the sceptic. The passages are named "Passage 1" to
    "Passage 3". The prior probabilities in the presets are also placeholders. All are
    labelled illustrative. The author should replace them with the book's own.
-8. Module 8. Moby-Dick is about six times longer than Genesis. Raw hit counts grow with
-   length, so the comparison uses the first part of Moby-Dick cut to the length of
-   Genesis.
-9. Module 9. GRIM here defects for ever after the other player's first defection. Its
-   own accidental defections do not trigger it. This variant reproduces the expected
-   league tables. With no noise ALLD scores 1.347 (the specification says 1.346, inside
-   the tolerance). With no noise there is no single winner of the replicator dynamics:
-   ALLD dies out and the other three stay in fixed shares. The 0.99 share for GTFT
-   holds for noise above zero, after about 500 generations at 5 per cent noise and
-   about 2,000 generations at 10 per cent.
-10. Module 10. For 100,000 nodes the share of degree 1 nodes has a standard deviation of
-    about 0.001, so the required range 0.665 to 0.668 is about 1.4 standard deviations
-    wide on each side. Most seeds pass, not all. The test uses the documented default
-    seed.
-11. Home page. The book's part for each chapter is inferred from the chapter numbers
+8. Module 6, priors. The specification does not give a prior for either preset. The
+   presets start from even odds (a prior of 0.5), stored as `default_prior` in the
+   config file. It is labelled illustrative.
+9. Module 4, heat map. The ratio explorer uses an 8 by 8 grid of L:B and B:D values
+   with the length held fixed, so that each cell is one hull.
+10. Module 8, comparing texts. Moby-Dick is about six times longer than Genesis. Raw
+    hit counts grow with length, so the comparison uses the first 151,837 letters of
+    Moby-Dick, the length of Genesis. One search always covers all three texts, so the
+    reader sees them side by side. A word that reads the same in both directions is
+    counted once. The estimate from letter frequencies treats letters as independent.
+    Real English is not, so a common word can sit a few standard deviations away from
+    the estimate in a natural text (GOD in Genesis with skips up to 3,000 is one
+    example). The page says so.
+11. Module 9. GRIM here defects for ever after the other player's first defection. Its
+    own accidental defections do not trigger it. This variant reproduces the expected
+    league tables. With no noise ALLD scores 1.347 (the specification says 1.346, inside
+    the tolerance). With no noise there is no single winner of the replicator dynamics:
+    ALLD dies out and the other three stay in fixed shares. The 0.99 share for GTFT
+    holds for noise above zero, after about 500 generations at 5 per cent noise and
+    about 2,000 generations at 10 per cent.
+12. Module 10, the test. For 100,000 nodes the share of degree 1 nodes has a standard
+    deviation of about 0.001, so the required range 0.665 to 0.668 is about 1.4
+    standard deviations wide on each side. Most seeds pass, not all. The test uses the
+    documented default seed.
+13. Module 10, the network. When a newcomer brings more than one link, two of its
+    links may go to the same node. This keeps the generator simple and fast and does
+    not change the shape of the distribution. The power law is fitted to the tail only
+    (degree at least 10 m, by maximum likelihood, Clauset et al. 2009). The fitted
+    exponent comes out near 2.8 to 3.0. The theoretical value for large networks is 3.
+14. Module 11, Chang's limits. At the sizes the app allows (up to 20,000) the simulated
+    U_n / log2 n is about 2.0 to 2.1, not 1.77. The limit is reached slowly: U_n is close
+    to 1.77 log2 n plus a constant of about 3 to 4 generations, and the constant fades
+    only for very large n. In the same way T_n is close to log2 n plus about 0.5 to 1.
+    The app shows the simulated values next to the limits and explains the gap. The
+    constant 1.77 is computed in code as 1 - 1 / log2(2 rho), where rho = 0.2032 solves
+    rho = exp(2 (rho - 1)).
+15. Module 11, wording. The specification says mitochondrial Eve and Y-chromosomal Adam
+    "did not live at the same time". Published date estimates differ, and some of them
+    overlap. The page says: "Nothing requires them to have lived at the same time."
+16. Module 11, distances. The distance to the Sun is the astronomical unit as fixed by
+    IAU 2012 Resolution B2. The public link to the resolution leads to a login page, so
+    the citation is given without a link.
+17. Module 12, the human example. Gott (1993) used about 200,000 years for the age of
+    our species. Module 1 uses about 300,000 years (Hublin et al. 2017). Each module
+    keeps the figure of its own source, and the Module 12 page names it as Gott's.
+18. Module 12, the extra sources. The card on the criticisms cites Bostrom (2002) and
+    Leslie (1996) as books, without links. The specification asks only for Gott (1993).
+19. Home page. The book's part for each chapter is inferred from the chapter numbers
     and themes: Part I has chapters 1, 2 and 5; Part III has 13 and 14; Part IV has 16,
     17 and 18; Part V has 22 and 23; Part VI has 25 and 26. Part II has no interactive
     model. The mapping lives in `frontend/src/modules/registry.ts`.
-12. Old uncommitted work. The working tree held uncommitted changes to the old app
+20. Old uncommitted work. The working tree held uncommitted changes to the old app
     (an end-times section). The specification describes the committed version, so those
     changes were not carried over. They were saved with `git stash` and not deleted.
