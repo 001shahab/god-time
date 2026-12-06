@@ -1,0 +1,113 @@
+/* The folded stack as a tower, beside its chart. */
+.fold-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: stretch;
+}
+
+@media (max-width: 760px) {
+  .fold-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ladder {
+  position: relative;
+  min-height: 420px;
+  padding: 26px 18px 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(1px 1px at 18% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 72% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 44% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 86% 40%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 30% 34%, rgba(255, 255, 255, 0.7), transparent),
+    linear-gradient(180deg, var(--night-0) 0%, var(--night-2) 70%, #23386e 100%);
+}
+
+.ladder-track {
+  position: absolute;
+  inset: 34px 18px 22px;
+}
+
+.ladder-rung,
+.ladder-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transform: translateY(50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--on-night-2);
+}
+
+.ladder-rung::after,
+.ladder-mark::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(201, 214, 242, 0.16);
+}
+
+.ladder-mark {
+  color: var(--on-night);
+  flex-wrap: nowrap;
+}
+
+.ladder-mark::after {
+  background: repeating-linear-gradient(90deg, rgba(201, 214, 242, 0.5) 0 4px, transparent 4px 8px);
+}
+
+.ladder-mark b {
+  font-size: var(--text-sm);
+  transition: color 0.4s var(--ease);
+}
+
+.ladder-mark small {
+  color: var(--on-night-2);
+}
+
+.ladder-mark.is-reached b {
+  color: var(--gold);
+}
+
+.ladder-mark.is-reached::after {
+  background: var(--gold);
+}
+
+.ladder-stack {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  width: 26px;
+  height: var(--top);
+  min-height: 3px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #fbe0ae, var(--gold-strong));
+  box-shadow: 0 0 24px rgba(242, 197, 116, 0.55);
+  transition: height 0.45s var(--ease);
+}
+
+.ladder-tip {
+  position: absolute;
+  right: -4px;
+  bottom: calc(100% + 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #1b1304;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  line-height: 1.25;
+}
+
+.ladder-tip b {
+  font-size: var(--text-sm);
+}

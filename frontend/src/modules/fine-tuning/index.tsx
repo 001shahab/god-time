@@ -8,6 +8,8 @@ import { SliderField } from '../../components/SliderField';
 import { useApi } from '../../hooks/useApi';
 import { tidy, useUrlState } from '../../hooks/useUrlState';
 import { formatFixed, formatNumber, formatPowerOfTen } from '../../utils/format';
+import { BeliefFlow } from './BeliefFlow';
+import './fine-tuning.css';
 import type { Hypothesis, HypothesisResult, PosteriorResponse, PresetsResponse, Wording } from './types';
 
 const DEFAULTS = { pc: 0.49, pd: 0.5, pm: 0.01, lf: -10, lN: 100, lped: -0.30103, w: 'some', log: false };
@@ -212,6 +214,28 @@ export default function FineTuning() {
                 ))}
               </div>
             </div>
+            <ChartCard
+              title="Belief, before and after"
+              description="Each band is one explanation. Its height on the left is where you started. Its height on the right is where the evidence leaves you."
+              summary={
+                <>
+                  Before the evidence: {ORDER.map((h) => `${NAMES[h].toLowerCase()} ${formatFixed(d.hypotheses[h].prior, 3)}`).join(', ')}.
+                  After it: {ORDER.map((h) => `${NAMES[h].toLowerCase()} ${prob(d.hypotheses[h])}`).join(', ')}.
+                </>
+              }
+            >
+              <BeliefFlow
+                items={ORDER.map((h) => ({
+                  key: h,
+                  name: NAMES[h],
+                  colour: COLOURS[h],
+                  prior: d.hypotheses[h].prior,
+                  posterior: d.hypotheses[h].posterior,
+                  priorText: formatFixed(d.hypotheses[h].prior, 3),
+                  posteriorText: prob(d.hypotheses[h]),
+                }))}
+              />
+            </ChartCard>
             <ChartCard
               title="Where the evidence leaves you"
               description={p.log ? 'Logarithmic scale: each step is ten times smaller.' : 'Posterior probability of each explanation.'}

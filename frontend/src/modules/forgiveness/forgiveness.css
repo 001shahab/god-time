@@ -133,3 +133,107 @@
     padding-right: 4px;
   }
 }
+
+/* The population as a village of dots. */
+.village {
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 24px;
+  background:
+    radial-gradient(520px 260px at 100% 0%, rgba(74, 108, 176, 0.5), transparent 70%),
+    linear-gradient(150deg, var(--night-0), var(--night-2));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.village-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.village-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.village-head p {
+  font-size: var(--text-sm);
+  color: var(--on-night-2);
+}
+
+.village-head p strong {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.village-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #f7d595, var(--gold-strong));
+  color: #1b1304;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.village-dots {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: clamp(3px, 0.9vw, 8px);
+}
+
+.village-dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  transition: background-color 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.village-scrub input {
+  width: 100%;
+}
+
+.village-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--text-sm);
+  color: var(--on-night-2);
+}
+
+.village-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.4s var(--ease);
+}
+
+.village-key li.gone {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.village-key i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.village-key strong {
+  color: var(--on-night);
+  font-variant-numeric: tabular-nums;
+}

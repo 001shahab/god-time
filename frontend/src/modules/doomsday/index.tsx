@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { CHART, ChartCard, TOOLTIP } from '../../components/ChartCard';
 import { Scripture, SelectField, Stat } from '../../components/Controls';
@@ -44,6 +46,8 @@ const multiple = (value: number) => formatNumber(value, { digits: 3, style: 'pla
 
 export default function DoomsdayPage() {
   const [p, set] = useUrlState(DEFAULTS);
+  // Where the reader places themselves in the lifetime, as a share of it that is over.
+  const [here, setHere] = useState(0.5);
   const tPast = clamp(p.t, 0.001, 1e12);
   const unit: Unit = UNITS.some((option) => option.value === p.unit) ? (p.unit as Unit) : 'years';
   const c = clamp(p.c, 0.5, 0.99);
@@ -56,6 +60,7 @@ export default function DoomsdayPage() {
   const check = useApi<CoverageResponse>('/doomsday/coverage', { c, window: windowShare, trials, seed }, { debounceMs: 200 });
   const examples = useApi<ExamplesResponse>('/doomsday/examples');
   const g = gott.data;
+  const hereInside = g ? here >= g.position_low && here <= g.position_high : true;
   const k = check.data;
   const ninetyFive = g?.table.find((row) => row.confidence === 0.95);
   const sources: Source[] = [
@@ -142,11 +147,33 @@ export default function DoomsdayPage() {
                   </div>
                   <div className="tail" style={{ width: `${g.position_low * 100}%` }} />
                 </div>
+                <label className="life-here" style={{ '--here': `${here * 100}%` } as CSSProperties}>
+                  <span className="life-you" aria-hidden="true">
+                    You
+                  </span>
+                  <span className="sr-only">Where you are in its lifetime</span>
+                  <input
+                    type="range"
+                    min={0.01}
+                    max={0.99}
+                    step={0.01}
+                    value={here}
+                    aria-valuetext={`${formatPercent(here, 2)} of its life is over`}
+                    onChange={(event) => setHere(Number(event.target.value))}
+                  />
+                </label>
                 <div className="life-ends">
                   <span>Its beginning</span>
                   <span>Its end</span>
                 </div>
               </div>
+              <p className={`life-read ${hereInside ? 'holds' : 'fails'}`} aria-live="polite">
+                Drag the marker. If you are here, {formatPercent(here, 2)} of its life is over, and it will last another{' '}
+                <strong>
+                  {amount((g.t_past * (1 - here)) / here)} {unit}
+                </strong>
+                . {hereInside ? 'That is inside the range above: the prediction holds.' : 'That is outside the range above: the prediction fails.'}
+              </p>
               <div className="life-notes">
                 <div>
                   At the left edge, {formatPercent(g.position_low, 2)} of its life is over. The future is{' '}

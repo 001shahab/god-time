@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { CHART, ChartCard, TOOLTIP } from '../../components/ChartCard';
 import { Segmented, Stat } from '../../components/Controls';
@@ -100,29 +101,48 @@ function LetterGrid({ text, hit, length, seed }: { text: TextId; hit: { start: n
     cols: columns,
   });
   const data = grid.data;
+  const [sweep, setSweep] = useState(0);
+  let hitOrder = 0;
   return (
     <div ref={ref}>
       <ErrorNote message={grid.error} />
       {data ? (
         <div className="grid-wrap">
           <div
-            className="letter-grid"
+            className="letter-grid is-sweeping"
             style={{ gridTemplateColumns: `repeat(${data.columns}, 24px)` }}
             role="img"
             aria-label={`Letter grid. The word ${data.word} reads ${hit.skip > 0 ? 'down' : 'up'} one column.`}
           >
             {data.rows.flatMap((row, r) =>
-              row.map((cell, c) => (
-                <span key={`${r}-${c}`} className={cell.hit ? 'hit' : undefined}>
-                  {cell.letter}
-                </span>
-              )),
+              row.map((cell, c) => {
+                // A sweep runs down the grid. The letters of the word answer it in turn.
+                // They light in the order the word is read: down the column, or up it.
+                const seen = cell.hit ? (hitOrder += 1) : 0;
+                const order = hit.skip > 0 ? seen : length + 1 - seen;
+                return (
+                  <span
+                    key={`${sweep}-${r}-${c}`}
+                    className={cell.hit ? 'hit' : undefined}
+                    style={{ '--row': r, '--order': order } as CSSProperties}
+                  >
+                    {cell.letter}
+                  </span>
+                );
+              }),
             )}
           </div>
         </div>
       ) : (
         <Loader />
       )}
+      {data ? (
+        <div className="grid-again">
+          <button type="button" className="btn btn-small btn-play" onClick={() => setSweep(sweep + 1)}>
+            Sweep the grid again
+          </button>
+        </div>
+      ) : null}
       {data ? (
         <p className="note" style={{ marginTop: 12 }}>
           Each row of the grid is {formatInt(data.row_length)} letters long, so the word reads straight{' '}

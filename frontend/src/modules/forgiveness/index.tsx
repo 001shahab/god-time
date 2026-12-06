@@ -12,6 +12,7 @@ import { useJob } from '../../hooks/useJob';
 import { tidy, useUrlState } from '../../hooks/useUrlState';
 import { formatFixed, formatInt, formatPercent } from '../../utils/format';
 import type { StrategyId, TournamentResult } from './types';
+import { Village } from './Village';
 import './forgiveness.css';
 
 const DEFAULTS = { eps: 0.05, s: 'ALLD,GRIM,TFT,GTFT', rounds: 200, reps: 5000, seed: 1, gens: 1000, T: 5, R: 3, P: 1, S: 0, q: -1 };
@@ -411,6 +412,7 @@ export default function ForgivenessPage() {
                 </li>
               ))}
             </ul>
+            <Village ids={ids} names={NAME} colours={COLOUR} path={result.replicator.path} />
             <ChartCard
               title="Does the starting mix matter?"
               description={`${formatInt(result.random_starts.count)} random starting mixes. The bar shows how often each strategy ends as the largest.`}

@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { Area, AreaChart, CartesianGrid, ComposedChart, Line, LineChart, ReferenceDot, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
 import { CHART, ChartCard, TOOLTIP } from '../../components/ChartCard';
 import { Illustrative, Scripture, Segmented, Stat } from '../../components/Controls';
+import { PlayMove } from '../../experience/PlayMove';
+import { FoldLadder } from './FoldLadder';
+import './mustard-seed.css';
 import type { Source } from '../../components/InfoPanel';
 import { ErrorNote, Loader, ProgressBar } from '../../components/Loader';
 import { ModulePage, Section } from '../../components/ModulePage';
@@ -228,6 +231,7 @@ export default function MustardSeedPage() {
           <>
             <h3>Folds</h3>
             <SliderField label="Number of folds" value={folds} min={0} max={60} step={1} display={formatInt(folds)} onChange={(value) => set({ k: value })} />
+            {sun ? <PlayMove label="Fold it, from one sheet" from={{ k: 0 }} to={{ k: sun.folds_needed }} ms={8000} /> : null}
             <div className="row">
               {[10, 20, 30, 42, 51].map((value) => (
                 <button key={value} type="button" className={`btn btn-small${value === folds ? ' btn-primary' : ''}`} aria-pressed={value === folds} onClick={() => set({ k: value })}>
@@ -252,6 +256,8 @@ export default function MustardSeedPage() {
                 />
               </div>
             </div>
+            <div className="fold-pair">
+            <FoldLadder folding={f} distance={distance} />
             <ChartCard
               title="Thickness of the folded stack"
               description="The vertical axis is logarithmic: each step up is a thousand times thicker."
@@ -287,6 +293,7 @@ export default function MustardSeedPage() {
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>
+            </div>
           </>
         ) : (
           <Loader />
