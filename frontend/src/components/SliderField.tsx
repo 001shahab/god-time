@@ -1,4 +1,5 @@
 import { useId, type CSSProperties } from 'react';
+import { useControlReport } from '../experience/Experience';
 import { formatNumber } from '../utils/format';
 
 interface SliderFieldProps {
@@ -38,6 +39,7 @@ export function SliderField({
   const fill = hi > lo ? ((position - lo) / (hi - lo)) * 100 : 0;
   const shown = display ?? formatNumber(value);
   const style = { '--fill': `${Math.min(100, Math.max(0, fill))}%` } as CSSProperties;
+  const touch = useControlReport(label, shown);
 
   return (
     <div className="field">
@@ -62,6 +64,7 @@ export function SliderField({
         aria-describedby={hint ? `${id}-hint` : undefined}
         onChange={(event) => {
           const raw = Number(event.target.value);
+          touch();
           onChange(isLog ? Number((10 ** raw).toPrecision(6)) : raw);
         }}
       />

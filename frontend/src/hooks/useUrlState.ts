@@ -3,6 +3,19 @@ import { useSearchParams } from 'react-router-dom';
 
 type Primitive = number | string | boolean;
 
+const MOVE_EVENT = 'model:move';
+
+interface MoveDetail {
+  patch: Record<string, Primitive>;
+  /** How long numbers take to reach their new value, in milliseconds. 0 jumps. */
+  glide: number;
+}
+
+/** Move the controls of the model on the page, as the guided tour does. */
+export function moveControls(patch: Record<string, Primitive>, glide = 0): void {
+  window.dispatchEvent(new CustomEvent<MoveDetail>(MOVE_EVENT, { detail: { patch, glide } }));
+}
+
 function parse<T extends Record<string, Primitive>>(search: URLSearchParams, defaults: T): T {
   const values: Record<string, Primitive> = { ...defaults };
   for (const key of Object.keys(defaults)) {
@@ -59,6 +72,51 @@ export function useUrlState<T extends Record<string, Primitive>>(
   const set = useCallback((patch: Partial<T>) => {
     setValues((previous) => ({ ...previous, ...patch }));
   }, []);
+
+  // The guided tour moves the controls from outside, with an event on the window.
+  // Numbers glide to their new value so the reader can watch the page respond.
+  const latest = useRef(values);
+  latest.current = values;
+  useEffect(() => {
+    let frame = 0;
+    const onMove = (event: Event) => {
+      const { patch, glide } = (event as CustomEvent<MoveDetail>).detail;
+      const known = Object.keys(patch).filter((key) => key in defaults);
+      if (known.length === 0) return;
+      window.cancelAnimationFrame(frame);
+      const start = { ...latest.current } as Record<string, Primitive>;
+      const moving = known.filter(
+        (key) => glide > 0 && typeof patch[key] === 'number' && typeof start[key] === 'number',
+      );
+      const fixed: Record<string, Primitive> = {};
+      for (const key of known) if (!moving.includes(key)) fixed[key] = patch[key];
+      if (moving.length === 0) {
+        setValues((previous) => ({ ...previous, ...fixed }));
+        return;
+      }
+      const began = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - began) / glide);
+        const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+        const next: Record<string, Primitive> = { ...fixed };
+        for (const key of moving) {
+          const from = start[key] as number;
+          const to = patch[key] as number;
+          const whole = Number.isInteger(from) && Number.isInteger(to);
+          const value = from + (to - from) * eased;
+          next[key] = t === 1 ? to : whole ? Math.round(value) : tidy(value, 4);
+        }
+        setValues((previous) => ({ ...previous, ...next }));
+        if (t < 1) frame = window.requestAnimationFrame(step);
+      };
+      frame = window.requestAnimationFrame(step);
+    };
+    window.addEventListener(MOVE_EVENT, onMove);
+    return () => {
+      window.removeEventListener(MOVE_EVENT, onMove);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [defaults]);
 
   const reset = useCallback(() => setValues(defaults), [defaults]);
 

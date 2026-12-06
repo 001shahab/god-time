@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { ExplainButton } from '../experience/ExplainButton';
 
 interface ChartCardProps {
   title: string;
@@ -14,14 +15,18 @@ interface ChartCardProps {
 
 /** A card that holds one chart, its title, its actions and its text summary. */
 export function ChartCard({ title, description, summary, actions, height, children }: ChartCardProps) {
+  const card = useRef<HTMLElement>(null);
   return (
-    <figure className="chart-card">
+    <figure className="chart-card" ref={card}>
       <div className="chart-head">
         <div>
           <h3>{title}</h3>
           {description ? <p>{description}</p> : null}
         </div>
-        {actions ? <div className="actions">{actions}</div> : null}
+        <div className="actions">
+          {actions}
+          <ExplainButton kind="chart" title={title} target={card} />
+        </div>
       </div>
       <div className="chart-box" style={height ? { height } : undefined}>
         {children}

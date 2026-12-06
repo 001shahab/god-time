@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { useControlReport } from '../experience/Experience';
 
 interface NumberFieldProps {
   label: string;
@@ -30,6 +31,7 @@ export function NumberField({
 }: NumberFieldProps) {
   const id = useId();
   const [text, setText] = useState(String(value));
+  const touch = useControlReport(label, `${value}${suffix ? ` ${suffix}` : ''}`);
 
   useEffect(() => {
     setText(String(value));
@@ -44,7 +46,10 @@ export function NumberField({
     if (integer) number = Math.round(number);
     number = Math.min(max, Math.max(min, number));
     setText(String(number));
-    if (number !== value) onChange(number);
+    if (number !== value) {
+      touch();
+      onChange(number);
+    }
   };
 
   return (
