@@ -5,6 +5,7 @@ import time
 import pytest
 
 from backend import create_app
+from backend.guide import Guide
 
 
 @pytest.fixture(scope="session")
@@ -14,7 +15,8 @@ def client(tmp_path_factory):
     (dist / "index.html").write_text("<!doctype html><title>test</title>", encoding="utf-8")
     (dist / "assets").mkdir()
     (dist / "assets" / "app.js").write_text("console.log('x')", encoding="utf-8")
-    app = create_app(dist_dir=dist)
+    # The guide has no key here, so no test can reach the network by accident.
+    app = create_app(dist_dir=dist, guide=Guide())
     app.testing = True
     return app.test_client()
 

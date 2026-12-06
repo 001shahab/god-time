@@ -38,14 +38,25 @@ def _serve_file(path: Path, immutable: bool) -> Response:
     return response
 
 
-def create_app(dist_dir: Path | None = None) -> Flask:
-    """Create the Flask app: API under /api, built frontend with an SPA fallback."""
+def create_app(dist_dir: Path | None = None, guide=None) -> Flask:
+    """Create the Flask app: API under /api, built frontend with an SPA fallback.
+
+    `guide` is the helper behind the "Explain this" buttons. When it is not given,
+    it is built from the environment and from a local .env file, if there is one.
+    """
     from .api import ApiError, api
+    from .guide import Guide
+    from .guide.llm import load_env
+
+    if guide is None:
+        load_env(ROOT / ".env")
+        guide = Guide.from_env()
 
     dist = Path(dist_dir) if dist_dir else ROOT / "frontend" / "dist"
     app = Flask(__name__, static_folder=str(ROOT / "static"), static_url_path="/static")
     app.json.sort_keys = False
     app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+    app.extensions["guide"] = guide
     app.register_blueprint(api, url_prefix="/api")
 
     @app.errorhandler(ApiError)

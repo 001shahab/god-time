@@ -6,11 +6,13 @@ returns JSON. Bad input gives HTTP 400 with a clear message.
 
 from __future__ import annotations
 
+import json
 import math
 from typing import Any, Callable, Mapping
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, Response, current_app, jsonify, request, stream_with_context
 
+from .guide import parse_request
 from .jobs import JobQueueFull, runner
 from .models import (ark, bible_code, doomsday, fine_tuning, game_theory, growth,
                      lifespans, networks, numbers, prophecy, relativity,
@@ -33,6 +35,33 @@ JOB_HANDLERS: dict[str, JobHandler] = {}
 def health():
     """Simple liveness check."""
     return jsonify({"status": "ok"})
+
+
+# ---------------------------------------------------------------------------
+# The guide ("Explain this")
+# ---------------------------------------------------------------------------
+
+@api.get("/guide/status")
+def guide_status():
+    """Say whether the guide can answer here, and whether it can see the book."""
+    return jsonify(current_app.extensions["guide"].status())
+
+
+@api.post("/guide/explain")
+def guide_explain():
+    """Explain one part of a page. The answer is streamed, one JSON event per line."""
+    guide = current_app.extensions["guide"]
+    ask = parse_request(json_body(request.get_json(silent=True)))
+    forwarded = request.headers.get("X-Forwarded-For", "")
+    client = forwarded.split(",")[0].strip() or request.remote_addr or "unknown"
+    events = guide.open(ask, client)
+
+    def lines():
+        for event in events:
+            yield json.dumps(event, ensure_ascii=False) + "\n"
+
+    return Response(stream_with_context(lines()), mimetype="application/x-ndjson",
+                    headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 
 
 # ---------------------------------------------------------------------------
