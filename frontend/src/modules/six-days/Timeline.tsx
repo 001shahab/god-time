@@ -135,7 +135,7 @@ function Horizontal({ days, events, age, marker, width }: TimelineProps & { widt
       {pins.map((pin) => {
         const cy = bottom.y - 16 - pin.level * 24;
         return (
-          <g key={pin.event.id}>
+          <g key={pin.event.id} className={marker && pin.event.cosmic_gyr <= marker.cosmic ? 'pin is-lit' : 'pin'}>
             <title>{pinTitle(pin.event)}</title>
             <line x1={pin.position} x2={pin.position} y1={cy + PIN_R} y2={bottom.y} stroke={CHART.navy} strokeWidth="1" />
             <line x1={pin.position} x2={pin.position} y1={bottom.y} y2={bottom.y + bottom.h} stroke="#fff" strokeWidth="1.5" opacity="0.9" />
@@ -271,7 +271,7 @@ function Vertical({ days, events, age, marker, width }: TimelineProps & { width:
       {pins.map((pin) => {
         const cx = right.x + right.w + 18 + pin.level * 24;
         return (
-          <g key={pin.event.id}>
+          <g key={pin.event.id} className={marker && pin.event.cosmic_gyr <= marker.cosmic ? 'pin is-lit' : 'pin'}>
             <title>{pinTitle(pin.event)}</title>
             <line x1={right.x} x2={cx - PIN_R} y1={pin.position} y2={pin.position} stroke={CHART.navy} strokeWidth="1" />
             <circle

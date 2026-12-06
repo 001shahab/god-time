@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 type Primitive = number | string | boolean;
 
 const MOVE_EVENT = 'model:move';
+const STEP_MS = 130;
 
 interface MoveDetail {
   patch: Record<string, Primitive>;
@@ -95,8 +96,15 @@ export function useUrlState<T extends Record<string, Primitive>>(
         return;
       }
       const began = performance.now();
+      let drawn = 0;
       const step = (now: number) => {
         const t = Math.min(1, (now - began) / glide);
+        // Move in small steps a little apart, so that the model can answer each one.
+        if (t < 1 && now - drawn < STEP_MS) {
+          frame = window.requestAnimationFrame(step);
+          return;
+        }
+        drawn = now;
         const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
         const next: Record<string, Primitive> = { ...fixed };
         for (const key of moving) {

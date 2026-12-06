@@ -29,6 +29,7 @@ import {
   formatPercent,
   formatYears,
 } from '../../utils/format';
+import { PlayMove } from '../../experience/PlayMove';
 import { Timeline } from './Timeline';
 import type {
   ConstantsResponse,
@@ -165,7 +166,7 @@ export default function SixDays() {
         {days && events ? (
           <ChartCard
             title="Six days, drawn twice"
-            description="Numbered pins are dated events. The orange line is the moment set in the converter below."
+            description="Numbered pins are dated events. The orange line is the moment set in the converter below. Press play to run it through the week: pins turn gold as their moment passes."
             summary={
               longest ? (
                 <>
@@ -176,6 +177,8 @@ export default function SixDays() {
               ) : null
             }
             actions={
+              <>
+              <PlayMove label="Play the week" from={{ dir: 'd', x: 0 }} to={{ x: 6 }} ms={9000} />
               <ResultActions
                 rows={days.map((day) => ({
                   day: day.day,
@@ -188,6 +191,7 @@ export default function SixDays() {
                 filename="six-days-mapping.csv"
                 params={allParams}
               />
+              </>
             }
           >
             <Timeline

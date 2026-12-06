@@ -71,7 +71,7 @@ const OFF: GuideStatus = {
 let statusRequest: Promise<GuideStatus> | null = null;
 
 /** Ask the server once whether the guide can answer here. */
-function loadStatus(): Promise<GuideStatus> {
+export function loadStatus(): Promise<GuideStatus> {
   if (!statusRequest) {
     statusRequest = fetch('/api/guide/status')
       .then((response) => (response.ok ? response.json() : OFF))
@@ -82,7 +82,7 @@ function loadStatus(): Promise<GuideStatus> {
 }
 
 const SETTLE_MS = 900;
-const CONTROL_WINDOW_MS = 6000;
+const CONTROL_WINDOW_MS = 15000;
 const MAX_QUESTION = 500;
 
 export class ExperienceStore {

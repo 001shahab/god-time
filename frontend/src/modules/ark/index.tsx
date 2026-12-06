@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { CHART, ChartCard, TOOLTIP } from '../../components/ChartCard';
 import { Scripture, Segmented, SelectField, Stat } from '../../components/Controls';
@@ -6,12 +7,13 @@ import { ErrorNote, Loader } from '../../components/Loader';
 import { ModulePage, Section } from '../../components/ModulePage';
 import { NumberField } from '../../components/NumberField';
 import { ResultActions } from '../../components/ResultActions';
+import { prefersStill } from '../../experience/Experience';
 import { SliderField } from '../../components/SliderField';
 import { useApi } from '../../hooks/useApi';
 import { tidy, useUrlState } from '../../hooks/useUrlState';
 import { formatFixed, formatInt, formatNumber, formatPercent } from '../../utils/format';
 import { HullSection } from './HullSection';
-import type { ArkResponse, HeatmapResponse } from './types';
+import type { ArkResponse, ArkRow, HeatmapResponse } from './types';
 import './ark.css';
 
 const DEFAULTS = {
@@ -78,6 +80,34 @@ export default function Ark() {
   });
   const ark = api.data;
   const row = ark?.curve[heel];
+
+  // When the reader lets go of the hull, it moves the way the righting arm sends it.
+  const settling = useRef(0);
+  const stopSettling = () => window.cancelAnimationFrame(settling.current);
+  useEffect(() => stopSettling, []);
+  const letGo = (curve: ArkRow[], from: number) => {
+    stopSettling();
+    if (prefersStill()) return;
+    let angle = from;
+    let shown = from;
+    let last = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const arm = curve[Math.round(angle)]?.gz_m ?? 0;
+      if (Math.abs(arm) < 1e-6) return;
+      // Degrees per second for each metre of righting arm. Chosen for a calm, readable motion.
+      angle = Math.min(90, Math.max(0, angle - arm * 14 * dt - Math.sign(arm) * 4 * dt));
+      const rounded = Math.round(angle);
+      if (rounded !== shown) {
+        shown = rounded;
+        set({ heel: rounded });
+      }
+      if (angle <= 0 || angle >= 90) return;
+      settling.current = window.requestAnimationFrame(step);
+    };
+    settling.current = window.requestAnimationFrame(step);
+  };
   const cubitChoice: CubitChoice = (['0.4445', '0.4572', '0.518'] as const).find((v) => Number(v) === cubit) ?? 'custom';
   const grid = heat.data;
   const cells = grid ? (metric === 'gm' ? grid.gm_m : grid.vanishing_angle) : [];
@@ -214,7 +244,19 @@ export default function Ark() {
                 </>
               }
             >
-              <HullSection ark={ark} row={row} />
+              <HullSection
+                ark={ark}
+                row={row}
+                onHeel={(angle) => {
+                  stopSettling();
+                  set({ heel: angle });
+                }}
+                onRelease={() => letGo(ark.curve, heel)}
+              />
+              <p className="hull-hint">
+                Drag the hull sideways to tilt it, then let go. It follows the righting arm: back upright where the arm
+                is positive, over where it is negative. The speed of the motion is a sketch, not a simulation of waves.
+              </p>
               <div style={{ marginTop: 16 }}>
                 <SliderField
                   label="Heel angle"

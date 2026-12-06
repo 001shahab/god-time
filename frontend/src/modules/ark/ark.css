@@ -34,3 +34,30 @@
     padding: 8px 0;
   }
 }
+
+/* The hull can be taken hold of and tilted. */
+.hull.can-drag {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hull.is-held {
+  cursor: grabbing;
+}
+
+.hull-hint {
+  margin-top: var(--s-3);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hull text.halo {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}

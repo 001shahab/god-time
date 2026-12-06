@@ -362,7 +362,7 @@ export const TOURS: Record<string, Beat[]> = {
       say: 'Multiplying small chances assumes that the events are unrelated. Raise the correlation and watch the tiny number grow.',
     },
     {
-      section: 'Cromwell’s rule',
+      section: "Cromwell's rule",
       say: 'One last rule. A reader who starts at exactly zero or exactly one can never move, whatever the evidence. Everyone else can.',
     },
   ],
@@ -409,7 +409,7 @@ export const TOURS: Record<string, Beat[]> = {
       say: 'Grow a network in which newcomers link to those who are already well connected. Watch how the links pile up on a few.',
     },
     {
-      section: 'The widow’s mite',
+      section: "The widow's mite",
       say: 'Two mites are tiny as an amount and everything as a share. Change the measure and the same gift tells a different story.',
     },
   ],
