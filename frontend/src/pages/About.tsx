@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { BookOffer } from '../components/BookOffer';
 import { LABEL_MEANING, LabelBadge, type Label } from '../components/LabelBadge';
 import { PageHero } from '../components/PageHero';
 
@@ -119,6 +120,10 @@ export default function About() {
             </p>
             <p>Scripture is quoted from the King James Version.</p>
           </div>
+        </section>
+
+        <section className="section" aria-labelledby="about-book-title">
+          <BookOffer titleId="about-book-title" />
         </section>
 
         <section className="section" aria-labelledby="author-title">

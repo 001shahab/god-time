@@ -1231,3 +1231,153 @@
   line-height: 1.2;
   color: var(--gold);
 }
+
+/* The book, and a way to buy it. */
+.book-band {
+  padding-block: clamp(8px, 2vw, 24px) clamp(72px, 10vw, 128px);
+}
+
+.book-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: 28px;
+  background:
+    radial-gradient(520px 280px at 12% 0%, rgba(242, 197, 116, 0.18), transparent 68%),
+    radial-gradient(480px 320px at 100% 100%, rgba(74, 108, 176, 0.4), transparent 70%),
+    linear-gradient(155deg, var(--night-0), var(--night-2));
+  color: var(--on-night-2);
+  border: 1px solid rgba(242, 197, 116, 0.32);
+  box-shadow: 0 24px 60px rgba(8, 14, 28, 0.18);
+}
+
+@media (min-width: 820px) {
+  .book-offer {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: stretch;
+  }
+}
+
+.book-art {
+  position: relative;
+  width: 168px;
+  height: 248px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.45));
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 18px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, #070d1a, #243864 42%, #101828);
+  box-shadow: inset -1px 0 0 rgba(242, 197, 116, 0.45);
+}
+
+.book-cover {
+  position: absolute;
+  inset: 0 8px 0 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 22px 18px 26px;
+  border-radius: 2px 12px 12px 2px;
+  border: 1px solid rgba(242, 197, 116, 0.62);
+  background:
+    linear-gradient(165deg, rgba(242, 197, 116, 0.16), transparent 34%),
+    linear-gradient(180deg, #2a406e 0%, #15243f 46%, #0d172b 100%);
+}
+
+.book-cover::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(242, 197, 116, 0.28);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.book-cover-kicker,
+.book-cover-title {
+  position: relative;
+  font-family: var(--font-display);
+  color: var(--gold);
+}
+
+.book-cover-kicker {
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.book-cover-title {
+  font-size: 1.7rem;
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+.book-pages {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 8px;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(#f6f1e6 0 2px, #ddd4c2 2px 3px);
+}
+
+.book-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  max-width: 62ch;
+  line-height: 1.7;
+}
+
+.book-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.book-words h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.4rem);
+  line-height: 1.05;
+  color: var(--on-night);
+}
+
+.book-ask {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  line-height: 1.35;
+  color: var(--gold);
+}
+
+.book-buy {
+  margin-top: var(--s-2);
+  text-decoration: none;
+}
+
+.book-buy-where {
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+@media (max-width: 819px) {
+  .book-words {
+    align-items: center;
+    text-align: center;
+  }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { BookOffer } from '../components/BookOffer';
 import { Arrow, HandIcon, PlayIcon } from '../components/Icons';
 import { LABEL_MEANING, LabelBadge, type Label } from '../components/LabelBadge';
 import { Reveal } from '../components/Reveal';
@@ -249,6 +250,12 @@ export default function Home() {
             Want to know how these pages are built and checked?{' '}
             <Link to="/about">Read about the models</Link>.
           </p>
+        </Reveal>
+      </section>
+
+      <section className="container book-band" aria-labelledby="book-title">
+        <Reveal>
+          <BookOffer />
         </Reveal>
       </section>
     </div>
